@@ -5,6 +5,9 @@
  * flags...) that a view can fully replace (set), partially update (patch),
  * or reset to defaults on unmount. Base for navbar/panel/tabbar-like stores
  * that share this exact shape but differ in fields.
+ *
+ * @param {Object} defaults - Initial values of the profile fields
+ * @returns {Object} The profile: the reactive fields plus set(), patch() and reset()
  */
 export function createUIProfile(defaults) {
   let state = $state({ ...defaults });

@@ -194,6 +194,18 @@ export default defineConfig([
     },
   },
 
+  {
+    // A test's own helper functions carry a one-line description at most; the tags are for
+    // app code and the shared helpers in src/test/
+    files: ['src/**/*.test.js'],
+    rules: {
+      'jsdoc/require-param': 'off',
+      'jsdoc/require-param-description': 'off',
+      'jsdoc/require-returns': 'off',
+      'jsdoc/require-returns-description': 'off',
+    },
+  },
+
   // Last: turns off everything that would fight Prettier, Svelte rules included
   prettier,
   svelte.configs.prettier,

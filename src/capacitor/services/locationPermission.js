@@ -64,7 +64,7 @@ const KNOWN_GEOLOCATION_CODES = new Set(
 /**
  * Checks current geolocation permission status
  *
- * @returns {Promise<PermissionCheckResult>}
+ * @returns {Promise<PermissionCheckResult>} The current permission status
  * @throws {Error} On critical API errors
  *
  * @example
@@ -114,7 +114,7 @@ export async function checkLocationPermission() {
  * - API error
  *
  * @param {RequestPermissionOptions} options - Request options
- * @returns {Promise<PermissionRequestResult>}
+ * @returns {Promise<PermissionRequestResult>} The outcome of the request: granted, or the reason it was not
  *
  * @example
  * const result = await requestLocationPermission({
@@ -263,7 +263,7 @@ export async function openAppSettings() {
 /**
  * Opens location settings on device
  *
- * @returns {Promise<boolean>}
+ * @returns {Promise<boolean>} true if the settings screen was opened, false if opening failed
  *
  * @example
  * await openLocationSettings();

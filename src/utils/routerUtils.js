@@ -2,6 +2,9 @@
  * Safely extract the string path from route.result.
  * The router may return result.path either as a string or as an object of the form { before, after, original }.
  * We carefully try all options.
+ *
+ * @param {Object} [result] - `route.result` of the router
+ * @returns {string} The path, '' when there is none
  */
 export function getRawPathFromRoute(result) {
   if (!result) return '';
@@ -26,6 +29,9 @@ export function getRawPathFromRoute(result) {
  * We then use this key for:
  *    localization (pages:<key>:title)
  *    Navbar logic (what to show)
+ *
+ * @param {Object} [result] - `route.result` of the router
+ * @returns {string} The page key
  */
 export function resolvePageKeyFromRouteResult(result) {
   const rawPath = getRawPathFromRoute(result);

@@ -11,6 +11,7 @@ import { vi } from 'vitest';
 // Every Marker created through the mocked maplibre-gl, in order (reset it in beforeEach)
 export const createdMarkers = [];
 
+/** Stand-in for `maplibregl.Marker`: records its position, its map and whether it was removed. */
 class MarkerRecorder {
   constructor(options) {
     this.options = options;
@@ -33,6 +34,7 @@ class MarkerRecorder {
   }
 }
 
+/** Stand-in for `maplibregl.LngLatBounds`: keeps every point it was built from or extended with. */
 class LngLatBoundsRecorder {
   constructor(southWest, northEast) {
     this.points = [southWest, northEast];
@@ -47,6 +49,7 @@ class LngLatBoundsRecorder {
 // Every Popup opened through the mocked maplibre-gl, in order (reset it in beforeEach)
 export const openedPopups = [];
 
+/** Stand-in for `maplibregl.Popup`: records its position and content. */
 class PopupRecorder {
   constructor(options) {
     this.options = options;
@@ -68,22 +71,41 @@ class PopupRecorder {
 
 export const maplibreRecorder = { Marker: MarkerRecorder, LngLatBounds: LngLatBoundsRecorder, Popup: PopupRecorder };
 
-/** The map methods the navigation controllers call */
+/**
+ * The map methods the navigation controllers call
+ *
+ * @returns {{ flyTo: Function, fitBounds: Function }} Spies for those methods
+ */
 export function createMapRecorder() {
   return { flyTo: vi.fn(), fitBounds: vi.fn() };
 }
 
-/** The builder methods the navigation controllers call */
+/**
+ * The builder methods the navigation controllers call
+ *
+ * @returns {{ addNavigationRoute: Function, clearNavigationRoute: Function }} Spies for those methods
+ */
 export function createBuilderRecorder() {
   return { addNavigationRoute: vi.fn(), clearNavigationRoute: vi.fn() };
 }
 
-/** Markers still on the map */
+/**
+ * Markers still on the map
+ *
+ * @returns {Array<Object>} The marker recorders
+ */
 export function markersOnMap() {
   return createdMarkers.filter((marker) => marker.map && !marker.removed);
 }
 
-/** A successful findRoute() result between two [lon, lat] points */
+/**
+ * A successful findRoute() result between two [lon, lat] points
+ *
+ * @param {number[]} from - [lon, lat] of the start
+ * @param {number[]} to - [lon, lat] of the end
+ * @param {number} [distance] - Route length in meters
+ * @returns {Object} The result, shaped like the engine's
+ */
 export function routeResult(from, to, distance = 100) {
   return {
     success: true,
@@ -99,6 +121,8 @@ export function routeResult(from, to, distance = 100) {
  * A recorder of the MapLibre style API the builders use: sources, layers, images, layer click
  * handlers, projection. `clickLayer(layerId, event)` plays the user tapping a feature of a layer.
  * `project([lon, lat])` is a plain linear projection (1° = 1000 px), enough to test distances.
+ *
+ * @returns {Object} The recorder: the map API and the spies on it
  */
 export function createStyleMapRecorder() {
   const sources = new Map();
@@ -150,6 +174,8 @@ export function createStyleMapRecorder() {
  * jsdom never loads images. Replace the global Image with one that "loads" right after `src` is
  * set, or fails if the url contains "broken". Returns the list of created images.
  * Call inside a test (or beforeEach): vi.stubGlobal is undone after every test.
+ *
+ * @returns {Array<Object>} The images created so far
  */
 export function stubImageLoading() {
   const created = [];
@@ -174,5 +200,9 @@ export function stubImageLoading() {
   return created;
 }
 
-/** Let queued image loads (and the promises waiting on them) run */
+/**
+ * Let queued image loads (and the promises waiting on them) run
+ *
+ * @returns {Promise<void>} Resolves once the queued loads have run
+ */
 export const flushImageLoads = () => new Promise((resolve) => setTimeout(resolve, 0));

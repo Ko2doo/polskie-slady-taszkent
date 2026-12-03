@@ -21,7 +21,7 @@
    * Two sources: user-created points (customPointsState) and built-in articles (articlesMeta + translations).
    *
    * isHtml: built-in descriptions are trusted HTML from translations, user text is plain text
-   * and must never be rendered with {@html}.
+   * and must never be rendered as raw HTML.
    */
   const article = $derived.by(() => {
     const id = articlePopupState.id;

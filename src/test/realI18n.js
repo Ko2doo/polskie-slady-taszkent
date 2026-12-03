@@ -13,6 +13,12 @@ import resources from '@/locales/resources';
 
 export const LANGUAGES = Object.keys(resources);
 
+/**
+ * Creates the i18n store for one language.
+ *
+ * @param {string} language - One of `LANGUAGES`
+ * @returns {Promise<{ subscribe: Function }>} The store, resolved once i18next has initialized
+ */
 export async function realI18n(language) {
   const instance = i18next.createInstance();
   await instance.init({ lng: language, fallbackLng: false, resources });

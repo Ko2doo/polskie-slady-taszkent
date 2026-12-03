@@ -85,7 +85,7 @@ export function buildPhotoPath(pointId, photoId, extension = 'jpg') {
  * Strict check that a value is a photo path of this very point
  * @param {string} pointId - Point id (a valid UUID)
  * @param {*} value - Value to check
- * @returns {boolean}
+ * @returns {boolean} true when the value is a photo path of this point
  */
 export function isPhotoPathOf(pointId, value) {
   const prefix = `${PHOTOS_DIR}/${pointId}/`;
@@ -123,7 +123,7 @@ export function sanitizePhotos(raw, pointId) {
 /**
  * Validate a raw point and rebuild it with known fields only
  * @param {*} raw - Anything that came from a file
- * @param {Object} [options]
+ * @param {Object} [options] - Validation options
  * @param {boolean} [options.isImport] - Imported points: no local fields, future timestamps are clamped
  * @param {number} [options.now] - Current unix time in ms
  * @returns {Object|null} - Clean point or null if the point is invalid
@@ -191,7 +191,7 @@ function fail(reason) {
 /**
  * Parse and validate a file
  * @param {string} text - File content
- * @param {Object} [options]
+ * @param {Object} [options] - Parse options
  * @param {'storage'|'import'} [options.kind] - Storage files are ours: no size limits, revision is required.
  *   Import files are untrusted: size limits, clamped timestamps, no local fields
  * @param {number} [options.now] - Current unix time in ms
@@ -260,7 +260,7 @@ export function parseFile(text, { kind = 'import', now = Date.now() } = {}) {
 /**
  * Serialize points for a storage slot
  * @param {Array} points - Points to save (all fields, including local ones)
- * @param {Object} options
+ * @param {Object} options - Save options
  * @param {number} options.revision - Revision of this save
  * @param {number} options.now - Current unix time in ms
  * @returns {string} - File content

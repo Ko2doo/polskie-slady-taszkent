@@ -5,7 +5,7 @@
 /**
  * MapLibre layout `visibility` value for a boolean flag
  * @param {boolean} isVisible - true to show, false to hide
- * @returns {'visible'|'none'}
+ * @returns {'visible'|'none'} 'visible' for true, 'none' for false
  */
 export function getLayerVisibility(isVisible) {
   return isVisible ? 'visible' : 'none';

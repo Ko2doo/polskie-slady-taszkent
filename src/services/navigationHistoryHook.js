@@ -57,17 +57,20 @@ export const navigationHistory = writable({
 let pendingPopTarget = null;
 
 /**
- * Global post hook for @mateothegreat/svelte5-router.
+ * Global post hook for the `@mateothegreat/svelte5-router` router.
  *
  * This function MUST be registered in the router config as a global post hook.
  * It:
  *  - derives a normalized path string from the route object
  *  - updates the navigationHistory store with a proper stack
  *  - distinguishes between:
- *      * back navigation (initiated by routerBack)
- *      * forward navigation (tabs, links, goto, etc.)
- *      * duplicate path (skip)
- *      * special handling for the root path "/"
+ *      - back navigation (initiated by routerBack)
+ *      - forward navigation (tabs, links, goto, etc.)
+ *      - duplicate path (skip)
+ *      - special handling for the root path "/"
+ *
+ * @param {Object} route - The route the router has just resolved
+ * @returns {boolean} true, so the router goes on
  */
 export const navigationHistoryPostHook = (route) => {
   // Fallback to window.location.pathname to avoid relying
@@ -181,15 +184,17 @@ export const navigationHistoryPostHook = (route) => {
  *
  * Behavior:
  *  - If we have at least 2 entries in the stack:
- *      * Navigate to the previous entry (stack[length - 2])
- *      * Mark that target as pendingPopTarget so the post hook
+ *      - Navigate to the previous entry (stack[length - 2])
+ *      - Mark that target as pendingPopTarget so the post hook
  *        knows this is a BACK navigation and will pop the stack.
  *  - If there is no history (stack length <= 1):
- *      * Navigate to fallback (usually "/")
+ *      - Navigate to fallback (usually "/")
  *
  * This function should be used instead of manually calling goto(prev),
  * because it keeps the stack consistent and avoids "ping-pong" between
  * two routes.
+ *
+ * @param {string} [fallback] - Where to go when there is no history, "/" by default
  */
 export function routerBack(fallback = '/') {
   const { stack } = get(navigationHistory);

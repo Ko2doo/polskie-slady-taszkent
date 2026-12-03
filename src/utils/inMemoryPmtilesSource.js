@@ -37,6 +37,8 @@ export class InMemoryPMTilesSource {
    * Called by pmtiles to identify this source.
    * The returned key must match the part after "pmtiles://"
    * in your style JSON ("pmtiles://tashkent-local").
+   *
+   * @returns {string} The source key
    */
   getKey() {
     return this._key;

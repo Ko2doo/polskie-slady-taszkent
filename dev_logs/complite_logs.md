@@ -22,3 +22,23 @@
 ## [x] 2026-12-03 17:12 — Проверка обвязки и починка хуков
 
 Прогнаны хуки вручную, тесты (1247), lint и format. Починено: `guard.mjs` в detached HEAD теперь спрашивает, а не падает молча; `changedFiles()` в `lib.mjs` читает `git status -z`, чтобы `stop.mjs` не ломался на переименованиях и путях с пробелами и не-ASCII; в deny добавлены голые `npm run release` и `node scripts/release.mjs`. В `.claude/rules/dev-logs.md` и `CLAUDE.md` добавлено правило: любая многошаговая задача логируется в `dev_logs.md` до первой правки.
+
+## [x] 2026-12-03 19:28 — Обновление зависимостей до актуальных версий
+
+Разбор релизов и обновление по `ncu` тремя партиями, после каждой тесты (1247), lint и format зелёные, сборка чистая. Партия A (патчи и тулинг): vitest/coverage 5.1.2, eslint 10.16, prettier 3.10, tailwind 4.3.5 и др. Партия B (рантайм): svelte 5.60, vite 8.4.1, maplibre-gl 6.20, konsta 5.6, swiper 14.5; в `vite.config.js` `css.devSourcemap` заменён на `dev.sourcemap.css`. Партия C (мажоры): i18next 27.2.10 (правок кода не потребовалось), jsdom 31.0.1. Проверка на устройстве вынесена в отдельную открытую задачу.
+
+### Этапы
+- [x] Партия A
+- [x] Партия B
+- [x] Партия C
+
+## [x] 2026-12-03 19:35 — Чистка JSDoc-предупреждений ESLint
+
+172 предупреждения `eslint-plugin-jsdoc` (только содержимое JSDoc) снято до 0, ошибок нет, тесты, format и сборка зелёные. `*.test.js` освобождены от `jsdoc/require-param*` и `require-returns*` в `eslint.config.js` (правило описано в `harness/code-style.md`). Из вызова `setupMapHandlers` в `MapSession.svelte.js` убран неиспользуемый аргумент `navigation`.
+
+### Этапы
+- [x] Шаг 1: мелкие дефекты (`@return`→`@returns`, инлайн-теги, `*` в списках, `@throws {Error}`, JSDoc на хелперах `src/test/`, устаревший `params.navigation` в доке)
+- [x] Шаг 2: описания у существующих `@param`/`@returns` (58 мест)
+- [x] Шаг 3: недостающие `@param`/`@returns` у приватных функций (48 блоков в 22 файлах)
+- [x] Шаг 4: исключение для `*.test.js` в `eslint.config.js` и `harness/code-style.md`
+- [x] Убран мёртвый аргумент `navigation` в вызове `setupMapHandlers`

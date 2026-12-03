@@ -109,6 +109,8 @@
   /**
    * Marker popups (article markers and custom points) are disabled while the map editor mode
    * or a navigation mode is active: a click on a marker must only be handled by that mode
+   *
+   * @returns {boolean} true when marker popups may open
    */
   function isPopupEnabled() {
     return !userCustomPointsToggler.value && !activeNav;

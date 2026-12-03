@@ -38,6 +38,9 @@
    * - collapses multiple spaces
    * - trims ends
    * Result: a canonicalized form suitable for inclusion tests.
+   *
+   * @param {*} s - Value to normalize
+   * @returns {string} The canonical form
    */
   const normalizeString = (s) =>
     (s ?? "")
@@ -81,6 +84,8 @@
    * Computes filtered results based on the provided query and emits them.
    * - If query is empty after normalization -> return all items.
    * - Else, filter the derived index by substring inclusion in the normalized haystack.
+   *
+   * @param {string} query - The search query
    */
   function computedAndEmit(query) {
     const nq = normalizeString(query);
@@ -109,6 +114,8 @@
    * - Updates the local bound `value` from input event
    * - Notifies parent about the new query
    * - Recomputes and emits filtered results
+   *
+   * @param {Event} e - The input event
    */
   function handleSearch(e) {
     value = e?.target?.value ?? "";

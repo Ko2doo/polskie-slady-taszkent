@@ -114,7 +114,7 @@ export class MapPointsBuilder {
 
   /**
    * Create a new builder instance
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} The new builder
    */
   static create() {
     return new MapPointsBuilder();
@@ -123,7 +123,7 @@ export class MapPointsBuilder {
   /**
    * Set the data array (features to display)
    * @param {Array} data - Array of feature objects with {id, coords, ...}
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} This builder, for chaining
    */
   withData(data) {
     this._config.data = Array.isArray(data) ? data : [];
@@ -135,7 +135,7 @@ export class MapPointsBuilder {
    * @param {Object} i18n - Object with translation functions
    * @param {Function} i18n.title - Function to get feature title
    * @param {Function} i18n.popupLink - Function to get popup link text
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} This builder, for chaining
    */
   withI18n(i18n) {
     if (i18n && typeof i18n === 'object') {
@@ -147,7 +147,7 @@ export class MapPointsBuilder {
   /**
    * Set the MapLibre map instance
    * @param {maplibreGL.Map} map - Initialized MapLibre map
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} This builder, for chaining
    */
   withMap(map) {
     this._config.currentMap = map;
@@ -157,7 +157,7 @@ export class MapPointsBuilder {
   /**
    * Set the popup function for Popup state
    * @param {Function} popupTrigger - Function called with article ID on marker click
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} This builder, for chaining
    */
   withPopup(popupTrigger) {
     if (typeof popupTrigger === 'function') {
@@ -170,7 +170,7 @@ export class MapPointsBuilder {
    * Set the function that decides whether a marker click should open a popup
    * (for example, popups must be disabled while a navigation mode is active)
    * @param {Function} isPopupEnabled - Function returning true if the popup may be shown
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} This builder, for chaining
    */
   withPopupGuard(isPopupEnabled) {
     if (typeof isPopupEnabled === 'function') {
@@ -182,7 +182,7 @@ export class MapPointsBuilder {
   /**
    * Set the style version (for theme changes)
    * @param {number} version - Current style version
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} This builder, for chaining
    */
   withStyleVersion(version) {
     this._config.styleVersion = version;
@@ -192,7 +192,7 @@ export class MapPointsBuilder {
   /**
    * Configure markers
    * @param {Object} config - Marker configuration
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} This builder, for chaining
    */
   withMarkers(config) {
     if (config && typeof config === 'object') {
@@ -204,7 +204,7 @@ export class MapPointsBuilder {
   /**
    * Configure city boundaries
    * @param {Object} config - Boundary configuration
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} This builder, for chaining
    */
   withCityBoundaries(config) {
     if (config && typeof config === 'object') {
@@ -215,7 +215,7 @@ export class MapPointsBuilder {
 
   /**
    * Finalize and validate configuration
-   * @returns {MapPointsBuilder}
+   * @returns {MapPointsBuilder} This builder, once its configuration is validated
    * @throws {Error} If required configuration is missing
    */
   build() {

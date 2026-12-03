@@ -72,6 +72,14 @@ function applyFontEverywhere(style, fontstackName) {
  * theme       — "light" | "dark"
  * lang        — labels lang ("ru" | "uz" | "en" и т.д.)
  * fontstack   — fontstack name .pbf
+ *
+ * @param {Object} options - Style options
+ * @param {string} options.origin - `window.location.origin`
+ * @param {string} options.pmtilesKey - Key of the `pmtiles://` source
+ * @param {'light'|'dark'} [options.theme] - Map theme
+ * @param {string} [options.lang] - Language of the labels
+ * @param {string} [options.fontstack] - Name of the glyphs fontstack
+ * @returns {Object} The MapLibre style
  */
 export function buildBaseMapStyle({
   origin,

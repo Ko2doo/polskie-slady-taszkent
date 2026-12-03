@@ -28,11 +28,11 @@ function toJpegBlob(canvas, quality) {
 
 /**
  * @param {Blob} blob - Image of any format the browser can decode
- * @param {Object} options
+ * @param {Object} options - Resize options
  * @param {number} options.maxSide - Max size of the long side in pixels (a smaller image is never enlarged)
  * @param {number} options.quality - JPEG quality, 0..100
  * @returns {Promise<Blob>} - JPEG
- * @throws if the image can not be decoded or encoded
+ * @throws {Error} if the image can not be decoded or encoded
  */
 export async function downscaleImage(blob, { maxSide, quality }) {
   const bitmap = await decode(blob);

@@ -15,7 +15,7 @@ export const IS_DEBUG = import.meta.env.DEV;
  * Creates a namespaced logger. All methods are no-op in production.
  *
  * @param {string} [logIndex='DebugMode'] - Your log index name
- * @return {Logger}
+ * @returns {Logger} The logger; every method is a no-op in production
  *
  * @example
  * const mapLog = createLogger('MapLoadData');

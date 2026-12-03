@@ -14,9 +14,9 @@ export const CLICK_MODE = {
  * mode on, the tap is ignored.
  * @param {Object} event - MapLibre click event
  * @param {Object} modes - the screen's current modes; any of them may still be null
- * @param {{ gpsMode: boolean, gpsReady: boolean, handleMapClick: Function }|null} modes.gpsNavigation
- * @param {{ navigationMode: boolean, handleMapClick: Function }|null} modes.navigation
- * @param {{ handleMapClick: Function }|null} modes.pointsEditor
+ * @param {{ gpsMode: boolean, gpsReady: boolean, handleMapClick: Function }|null} modes.gpsNavigation - GPS navigation controller, or null
+ * @param {{ navigationMode: boolean, handleMapClick: Function }|null} modes.navigation - Point-to-point navigation controller, or null
+ * @param {{ handleMapClick: Function }|null} modes.pointsEditor - Custom points editor, or null
  * @param {boolean} modes.isEditing - the edit mode is on
  * @returns {string|null} the CLICK_MODE that took the tap, null when none did
  * @example

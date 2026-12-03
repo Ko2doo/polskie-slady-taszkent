@@ -106,7 +106,8 @@ distance, a size, a storage key, an event name — gets a named constant:
   `src/capacitor/`, no new `writable`/`readable`/`derived` — the rules' homes are
   `harness/architecture.md` and `.claude/rules/svelte-rules.md`, the exceptions are listed in
   the config), plus the recommended Svelte 5 and Vitest rules.
-  JSDoc *contents* (`@param`/`@returns` and their descriptions) are warnings.
+  JSDoc *contents* (`@param`/`@returns` and their descriptions) are warnings; a `*.test.js` file is
+  exempt from the `@param`/`@returns` ones, its helpers need a description at most.
 - **Prettier** (`.prettierrc`, `npm run format` / `npm run format:check`) owns formatting:
   semicolons, **single** quotes in `.js`, **double** quotes in `.svelte` (markup and
   `<script>`), and the 120-character width from `.editorconfig`. Markdown, `public/`,

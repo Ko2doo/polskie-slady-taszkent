@@ -79,6 +79,8 @@ export function createThemeController({ map, i18n, onStyleRestored }) {
 
   /**
    * Apply theme to map
+   *
+   * @param {string} theme - 'light' or 'dark'
    */
   async function applyTheme(theme) {
     if (!map) {

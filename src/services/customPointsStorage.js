@@ -37,7 +37,8 @@ export const SLOT_PATHS = ['custom-points/slot-a.json', 'custom-points/slot-b.js
 const DEFAULT_DEBOUNCE_MS = 400;
 
 /**
- * @param {Object} options
+ * @returns {{ load: Function, schedule: Function, flush: Function, isReadOnly: boolean }} The storage
+ * @param {Object} options - Storage dependencies and callbacks
  * @param {{ read: Function, write: Function }} options.driver - read(path) -> text | null (missing), throws on errors;
  *   write(path, text) throws on errors
  * @param {Function} [options.onNotice] - Called with a code: StoreUnsupported | StoreUnreadable | StoreCorrupted
@@ -131,7 +132,7 @@ export function createCustomPointsStorage({
   }
 
   /**
-   * @returns {Promise<{ status: 'empty'|'ok'|'corrupt'|'unsupported'|'unreadable', points: Array }>}
+   * @returns {Promise<{ status: 'empty'|'ok'|'corrupt'|'unsupported'|'unreadable', points: Array }>} The load status and the loaded points
    */
   async function load() {
     try {

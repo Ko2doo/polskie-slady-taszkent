@@ -107,7 +107,6 @@ export function initializeMap({ container, style }) {
  * @param {maplibreGL.Map} params.map - Map instance
  * @param {MapPointsBuilder} params.builder - Builder instance
  * @param {CustomPointsBuilder} params.customPointsBuilder - Builder instance for user-created points
- * @param {Object} params.navigation - Navigation controller
  * @param {Array|null} params.targetCoords - Optional coordinates to fly to
  *
  * NOTE: Navigation click handlers are managed in Map.svelte via handleUnifiedMapClick

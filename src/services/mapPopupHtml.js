@@ -28,7 +28,7 @@ export function escapeHtml(text) {
 
 /**
  * Build the HTML content of a marker popup
- * @param {Object} options
+ * @param {Object} options - Popup content
  * @param {string} options.title - Marker title
  * @param {string} options.id - Marker id (read back from the "Read more" button on click)
  * @param {string} options.preview - Preview image URL, falsy for no preview
