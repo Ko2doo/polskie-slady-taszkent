@@ -8,6 +8,7 @@
   "plugins": {
     "SplashScreen": {
       "launchAutoHide": false,
+      "launchFadeOutDuration": 200,
       "backgroundColor": "#ffffff",
       "showSpinner": false
     }

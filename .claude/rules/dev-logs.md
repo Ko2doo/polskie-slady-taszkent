@@ -17,6 +17,12 @@ Goal: don't bloat a new session's context. Instead of re-reading chat history, t
   yourself first. Tell the human in a line or two what is still open before starting work.
   `dev_logs/complite_logs.md` is reference only — don't read it unless asked.
 - All tasks (app, harness, tooling) live in the one file `dev_logs/dev_logs.md` — no split by type.
+- **Every task is logged when it starts, before the first edit.** A task that takes more than
+  one step or outlives one reply (a migration, a feature, a refactoring, a harness change) gets
+  its open block with stages in `dev_logs/dev_logs.md` first — following the `/updatelogs`
+  procedure — and its stage checkboxes are ticked as steps finish (`/savelogs` procedure). An
+  empty log while real work is under way is a bug: the next session would start blind. A
+  one-reply question or a one-line fix is not a task.
 - **Don't hand-edit `dev_logs/` ad hoc.** `/savelogs` (`.claude/commands/savelogs.md`) syncs
   the logs with this session's own progress; `/updatelogs` (`.claude/commands/updatelogs.md`)
   applies an explicit one-off edit the human asked for (log, cancel, reword a task, split a

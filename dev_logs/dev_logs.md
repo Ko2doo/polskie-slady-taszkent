@@ -1,16 +1,32 @@
-## [ ] 2026-12-03 16:31 — Проверка GPS-навигации на устройстве
+## [ ] 2026-12-03 17:12 — Миграция на Capacitor 9 (Android и iOS)
 
-Рефакторинг GPS-навигации (MapGPSTracking / MapGPSRoute / MapGPSMessages в `views/Map/Navigation/GPS/`) и фикс пересборки маршрута после прибытия проверены только тестами: пользователь вне Ташкента, живые координаты не попадают в зону карты. Проверить на железе или через мок-локацию внутри Ташкента.
-
-### Этапы
-- [ ] Точка пользователя, тосты «вне зоны», пересчёт маршрута
-- [ ] Прибытие: маршрут не пересобирается после финиша
-
-## [ ] 2026-12-03 16:31 — Проверка экспорта/импорта своих точек на устройстве
-
-Экспорт (`@capacitor/share`) и импорт (`<input type="file">`) своих точек в Настройках проверены только тестами и веб-сборкой. На реальном Android проверить share sheet, выбор `.json` в file chooser (при проблемах ослабить `accept` в `CustomPointsTransfer.svelte`) и круг экспорт → импорт. iOS: нужен `npx cap sync ios` (мейнтейнер iOS).
+Переход с Capacitor 8 на 9 по https://capacitorjs.com/docs/updating/9-0. Заодно закрывает два предупреждения Play Console для релиза v1.2.0: «Оптимизация DEX-кода ниже порога» (обфускация 1 %, лечится R8) и устаревшие API edge-to-edge (`setStatusBarColor` и др. из material и ioncameralib в `@capacitor/camera`). Код и конфиг Android и iOS готовы, но ни одна нативная сборка пока не запускалась (в SDK нет `android-37`, на Linux нет Xcode); `capacitor-native-settings` остаётся на 8.2.0 (версии 9 нет), его совместимость с AGP 9 и SPM проверит только сборка.
 
 ### Этапы
-- [ ] Share sheet: файл приходит в Drive/Files
-- [ ] File chooser показывает экспортированный `.json`
-- [ ] Круг экспорт → импорт
+- [x] Шаг 1: `@capacitor/*` до 9.0.0 / 9.0.2 в `package.json`, тесты и lint зелёные
+- [x] Шаг 2: Android-нативка — `variables.gradle` (minSdk 26, SDK 37), AGP 9.4.1, Gradle 9.8.2, R8 (`minifyEnabled true`), убран Cordova-модуль, `EdgeToEdge.enable` в `MainActivity`
+- [x] Шаг 3: `SplashScreen.launchFadeOutDuration: 200` в `capacitor.config.json`
+- [x] `gradle-wrapper.jar` обновлён через `./gradlew wrapper`
+- [x] Сборка debug (`assembleDebug`, Gradle 9.8.2, AGP 9.4.1) проходит, `capacitor-native-settings` собирается под AGP 9
+- [x] Сборка `assembleRelease` с R8 проходит без ошибок «Missing class» и предупреждений keep-правил
+- [ ] Сборка `bundleRelease` (AAB для Play) с подписью
+- [x] Release с R8 на устройстве: ничего не ломается, keep-правила не понадобились
+- [x] Устройство (release APK): шапка и таббар в порядке при SystemBars `native`, сплэш, камера и редактор фото, экспорт и импорт точек, открытие настроек, фон и поворот
+- [ ] GPS-навигация (маршрут, пересчёт, прибытие) под `@capacitor/geolocation` 9 не проверена: владелец вне Ташкента; геолокация в целом работает (линейка), риск низкий, не блокирует релиз
+- [ ] Play Console: посмотреть в каталоге устройств, сколько пользователей теряет `minSdk` 26 (Android 7.0 и 7.1 больше не поддерживаются)
+- [ ] Удалить руками устаревшую папку `android/capacitor-cordova-android-plugins/` (в `.gitignore`, ни на что не ссылается)
+- [ ] Новый релиз в Play (версию и тег выпускает владелец через `scripts/release.mjs`): предупреждения про DEX-оптимизацию и edge-to-edge исчезли, статистика Play обновляется не сразу
+- [x] iOS, всё что возможно без Xcode: deployment target 16.0, SwiftUI-вход (`App.swift`, `CapacitorView.swift`, `SceneDelegate.swift`, `AppDelegate.swift` как adaptor), `Info.plist` (scene manifest, без `UIMainStoryboardFile` и `CAPACITOR_DEBUG`), удалены `Main.storyboard` и `debug.xcconfig`, `Package.swift` на локальный `capacitor-ios`, `Package.resolved` в `.gitignore`, `npx cap sync ios`
+- [ ] iOS-мейнтейнер (Mac, Xcode 27+): `git pull`, `npm ci`, `npm run build`, `npx cap sync ios`, открыть `ios/App/App.xcodeproj`
+- [ ] iOS-мейнтейнер: дождаться разрешения SPM-пакетов (первая сборка дольше, Capacitor собирается из `node_modules`; при ошибке резолва — File → Packages → Reset Package Caches), собрать на симуляторе и на устройстве без ошибок вроде duplicate entry point
+- [ ] iOS-мейнтейнер: проверить запуск, карту, сворачивание и возврат из фона, поворот экрана, геолокацию, камеру и фото, share своих точек, открытие настроек (`capacitor-native-settings` собран под Capacitor 8, предупреждение при sync нормально, но на iOS не проверен)
+- [ ] iOS-мейнтейнер: Archive и загрузка в App Store Connect; если Xcode предложит обновить настройки проекта до рекомендуемых — принять и сообщить
+
+### Инструкция для iOS-мейнтейнера
+Мигрировали на Capacitor 9, iOS-часть в репозитории уже готова, нужна только сборка и загрузка. Нужен Mac с Xcode 27+.
+1. `git pull`, затем `npm ci`, `npm run build`, `npx cap sync ios`.
+2. Открыть `ios/App/App.xcodeproj`. Первая сборка дольше обычного: Capacitor теперь собирается из `node_modules`. Если Xcode не может разрешить пакеты — File → Packages → Reset Package Caches.
+3. Собрать на симуляторе и на устройстве. Если Xcode предложит обновить настройки проекта до рекомендуемых — принять и написать об этом.
+4. Быстро проверить: запуск, карта, сворачивание и возврат из фона, поворот, геолокация, камера и фото, экспорт своих точек (share sheet), кнопка открытия настроек.
+5. Archive и загрузка в App Store Connect.
+Если что-то упадёт — прислать текст ошибки сборки целиком.

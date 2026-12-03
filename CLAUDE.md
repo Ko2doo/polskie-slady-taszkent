@@ -61,7 +61,8 @@ The harness lives in two places:
    limit at 600k; keep tool output small. See `harness/agent-session.md`.
 9. **Start every session from the task log.** `dev_logs/dev_logs.md` (open tasks) arrives via
    the `SessionStart` hook — read it yourself if it didn't — and tell the human what's still
-   open. Progress is logged only through `/savelogs` and `/updatelogs`, never by hand. See
+   open. Log every new multi-step task there before the first edit; progress is logged only
+   through the `/savelogs` and `/updatelogs` procedures, never ad hoc. See
    `.claude/rules/dev-logs.md`.
 
 ## Quick orientation
