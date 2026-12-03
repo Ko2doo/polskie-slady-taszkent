@@ -29,6 +29,7 @@ export default {
   customPointsPhotoLimit: 'Można dodać nie więcej niż {{max}} zdjęć.',
   customPointsPhotoDenied: 'Brak dostępu do aparatu lub galerii. Zezwól na to w ustawieniach urządzenia.',
   customPointsPhotoFailed: 'Nie udało się dodać zdjęcia. Spróbuj ponownie.',
+  customPointsPhotoUnreadable: 'Nie udało się otworzyć zdjęcia.',
   customPointsDeleteFailed: 'Nie udało się usunąć znacznika. Spróbuj ponownie.',
   customPointsExportFailed: 'Nie udało się przygotować pliku znaczników. Spróbuj ponownie.',
   customPointsImportNotPoints: 'To nie jest plik znaczników Polskie Ślady.',

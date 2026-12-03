@@ -15,7 +15,7 @@ vi.mock('swiper', () => ({
   }),
 }));
 
-const { swiperInstance } = await import('@/utils/swiperAction');
+const { swiperInstance } = await import('./swiperAction');
 
 describe('swiperInstance', () => {
   beforeEach(() => {

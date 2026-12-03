@@ -5,8 +5,12 @@
    */
 
   import { getPhotoUrl, releasePhotoUrl } from "@/services/customPointsPhotos";
+  import { errorToast } from "@/store/ui/errorToast";
+  import { createLogger, IS_DEBUG } from "@/utils/debugMode";
 
-  let { path, alt = "", class: className = "", source = "custom" } = $props();
+  const photoThumbLogger = createLogger("PhotoThumb");
+
+  let { i18n, path, alt = "", class: className = "", source = "custom" } = $props();
 
   let src = $state("");
 
@@ -30,8 +34,11 @@
       .then((url) => {
         if (isActual) src = url || "";
       })
-      .catch(() => {
-        // A photo that can not be read stays a placeholder
+      .catch((error) => {
+        // A photo that can not be read stays a placeholder; the user is told once (the toast
+        // drops a message that is already open, so several broken photos give one toast)
+        IS_DEBUG && photoThumbLogger.warn(`Photo url was not resolved: ${ownPath}`, error);
+        if (isActual) errorToast.warn($i18n.t("errors:customPointsPhotoUnreadable"), { scope: "PhotoThumb" });
       });
 
     return () => {

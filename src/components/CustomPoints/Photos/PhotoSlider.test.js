@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import { get } from 'svelte/store';
-import { swiperInstance } from '@/utils/swiperAction';
+import { swiperInstance } from './swiperAction';
 import { overlayController, overlayState } from '@/store/ui/overlayController';
 import { i18nStub } from '@/test/i18nStub';
 import PhotoSlider from './PhotoSlider.svelte';
 
 // Swiper needs real layout: the action is a recorder of the options each slider was created with.
 // The photo urls are not the point here (PhotoThumb.test.js covers them).
-vi.mock('@/utils/swiperAction', () => ({ swiperInstance: vi.fn(() => ({ destroy() {} })) }));
+vi.mock('./swiperAction', () => ({ swiperInstance: vi.fn(() => ({ destroy() {} })) }));
 vi.mock('@/services/customPointsPhotos', () => ({
   getPhotoUrl: vi.fn(async (path) => `blob:${path}`),
   releasePhotoUrl: vi.fn(),

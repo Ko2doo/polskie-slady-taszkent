@@ -382,6 +382,22 @@ describe('pruneUnreferenced', () => {
     expect(await photos.pruneUnreferenced(pointId, [])).toBe(0);
     expect(Filesystem.deleteFile).not.toHaveBeenCalled();
   });
+
+  // The logger binds console.warn when the module loads, so the spy goes first
+  it('logs why nothing was pruned when the folder could not be listed', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await load();
+    const pointId = createId();
+    Filesystem.readdir.mockRejectedValueOnce(nativeError('OS-PLUG-FILE-0005', 'Permission denied'));
+
+    await photos.pruneUnreferenced(pointId, []);
+
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('[CustomPointsPhotos]'),
+      expect.stringContaining(pointId),
+      expect.objectContaining({ message: 'Permission denied' }),
+    );
+  });
 });
 
 describe('reconcilePhotos', () => {

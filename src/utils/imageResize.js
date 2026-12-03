@@ -7,11 +7,16 @@
  * A side effect that is wanted: re-encoding drops the EXIF data (including the GPS position) of the photo.
  */
 
+import { createLogger, IS_DEBUG } from '@/utils/debugMode';
+
+const imageResizeLogger = createLogger('ImageResize');
+
 async function decode(blob) {
   try {
     return await createImageBitmap(blob, { imageOrientation: 'from-image' });
-  } catch {
+  } catch (error) {
     // Old browsers do not know this option (the orientation is applied by default there)
+    IS_DEBUG && imageResizeLogger.log('createImageBitmap without imageOrientation:', error);
     return createImageBitmap(blob);
   }
 }

@@ -173,8 +173,9 @@ export async function releasePhotoUrl(path) {
     const url = await entry.promise;
 
     if (url) URL.revokeObjectURL(url);
-  } catch {
+  } catch (error) {
     // The file could not be read, so there is no url to release
+    IS_DEBUG && customPointsPhotosLogger.warn(`No url to release for ${path}:`, error);
   }
 }
 
@@ -224,7 +225,9 @@ export async function pruneUnreferenced(pointId, keepPaths) {
 
   try {
     entries = await listDirectory(folderOf(pointId));
-  } catch {
+  } catch (error) {
+    // Nothing is deleted when the folder can not be listed: the photos stay until the next startup check
+    IS_DEBUG && customPointsPhotosLogger.warn(`Could not list the photos of point ${pointId}, nothing pruned:`, error);
     return 0;
   }
 

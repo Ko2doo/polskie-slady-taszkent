@@ -28,6 +28,7 @@ export default {
   customPointsPhotoLimit: 'Можно добавить не более {{max}} фото.',
   customPointsPhotoDenied: 'Нет доступа к камере или галерее. Разрешите его в настройках устройства.',
   customPointsPhotoFailed: 'Не удалось добавить фото. Попробуйте ещё раз.',
+  customPointsPhotoUnreadable: 'Не удалось открыть фото.',
   customPointsDeleteFailed: 'Не удалось удалить метку. Попробуйте ещё раз.',
   customPointsExportFailed: 'Не удалось подготовить файл меток. Попробуйте ещё раз.',
   customPointsImportNotPoints: 'Это не файл меток Polskie Ślady.',

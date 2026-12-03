@@ -13,7 +13,7 @@ const customPoints = vi.hoisted(() => new Map());
 vi.mock('@/lib/state/customPointsState.svelte', () => ({
   customPointsState: { getById: (id) => customPoints.get(id) ?? null },
 }));
-vi.mock('@/utils/swiperAction', () => ({ swiperInstance: vi.fn(() => ({ destroy() {} })) }));
+vi.mock('@/components/CustomPoints/Photos/swiperAction', () => ({ swiperInstance: vi.fn(() => ({ destroy() {} })) }));
 vi.mock('@/services/customPointsPhotos', () => ({
   getPhotoUrl: vi.fn(async (path) => `blob:${path}`),
   releasePhotoUrl: vi.fn(),

@@ -2,14 +2,18 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import { getPhotoUrl, releasePhotoUrl } from '@/services/customPointsPhotos';
 import { reactiveProps } from '@/test/reactiveProps.svelte.js';
+import { i18nStub } from '@/test/i18nStub';
+import { errorToast } from '@/store/ui/errorToast';
 import PhotoThumb from './PhotoThumb.svelte';
 
 vi.mock('@/services/customPointsPhotos', () => ({ getPhotoUrl: vi.fn(), releasePhotoUrl: vi.fn() }));
+vi.mock('@/store/ui/errorToast', () => ({ errorToast: { warn: vi.fn() } }));
 
 let target;
 let component;
 
 function render(props) {
+  if (!props.i18n) props.i18n = i18nStub;
   component = mount(PhotoThumb, { target, props });
   flushSync();
 }
@@ -23,6 +27,7 @@ async function settle() {
 beforeEach(() => {
   getPhotoUrl.mockReset().mockImplementation(async (path) => `blob:${path}`);
   releasePhotoUrl.mockReset();
+  errorToast.warn.mockClear();
   target = document.createElement('div');
   document.body.append(target);
 });
@@ -48,22 +53,43 @@ describe('PhotoThumb', () => {
     expect(image.getAttribute('loading')).toBe('lazy');
   });
 
-  it('a photo that can not be read stays a placeholder', async () => {
+  it('a photo that can not be read stays a placeholder and the user is told', async () => {
     getPhotoUrl.mockRejectedValueOnce(new Error('Permission denied'));
     render({ path: 'photos/a/1.jpg' });
 
     await settle();
 
     expect(target.querySelector('img')).toBeNull();
+    expect(errorToast.warn).toHaveBeenCalledWith('errors:customPointsPhotoUnreadable', { scope: 'PhotoThumb' });
   });
 
-  it('a missing photo stays a placeholder', async () => {
+  // The form was closed while the photo was loading: nobody is waiting for it any more
+  it('does not tell the user about a failure after it went away', async () => {
+    let failLate;
+    getPhotoUrl.mockImplementationOnce(
+      () =>
+        new Promise((_resolve, reject) => {
+          failLate = () => reject(new Error('Permission denied'));
+        }),
+    );
+    render({ path: 'photos/a/1.jpg' });
+    unmount(component);
+    component = null;
+
+    failLate();
+    await settle();
+
+    expect(errorToast.warn).not.toHaveBeenCalled();
+  });
+
+  it('a missing photo stays a placeholder, without a toast', async () => {
     getPhotoUrl.mockResolvedValueOnce(null);
     render({ path: 'photos/a/1.jpg' });
 
     await settle();
 
     expect(target.querySelector('img')).toBeNull();
+    expect(errorToast.warn).not.toHaveBeenCalled();
   });
 
   // Historical articles ship their photos as static files
