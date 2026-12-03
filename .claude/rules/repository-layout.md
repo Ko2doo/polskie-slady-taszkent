@@ -31,6 +31,7 @@ end of this file. `🚫` marks what the agent never runs or edits without an exp
 ```
 ./
 ├── .claude/                    # settings.json (telemetry, deny/ask lists, hooks); hooks/; rules/: path-scoped harness
+│   └── commands/               #   /savelogs, /updatelogs (.claude/rules/dev-logs.md)
 ├── .github/
 │   ├── workflows/              #   ci.yml: npm ci, lint, format:check, test, build
 │   └── pull_request_template.md
@@ -43,6 +44,7 @@ end of this file. `🚫` marks what the agent never runs or edits without an exp
 │   ├── metadata.py
 │   └── submit.py               #   🚫 sends the app to Apple for review
 ├── Design/                     # 🚫 store banners, flyers, QR codes (source images) — hands off, not used by the app
+├── dev_logs/                   # task log between sessions: dev_logs.md (open), complite_logs.md (done)
 ├── docs/                       # developer docs for humans (not agent rules)
 │   ├── en/                     #   English: the same files and examples as ru/
 │   └── ru/                     #   Russian: the primary version
@@ -205,6 +207,10 @@ mention it; don't touch it.
   rules themselves are never duplicated there.
 - `.claude/hooks/` — the Claude Code hooks wired in `settings.json`, see
   `.claude/rules/maintaining-this-harness.md` → "Hooks".
+- `dev_logs/` — the agent's task log between sessions: `dev_logs.md` holds open tasks (handed
+  to every session by the `SessionStart` hook), `complite_logs.md` the finished ones (reference
+  only). Written only through `/savelogs` / `/updatelogs` (`.claude/commands/`); format in
+  `.claude/rules/dev-logs.md`. Entries are Russian, the rest English.
 - `.claude/settings.json` — telemetry opt-outs (`CONTRIBUTING.md` → "Claude Code privacy
   settings"), the permission deny list backing `harness/git-workflow.md` → "What the
   agent never does", and the `ask` list that makes every package install wait for the

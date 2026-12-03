@@ -42,13 +42,16 @@ export function git(args) {
  * @returns {{ status: string, path: string, isNew: boolean }[]} changes; `isNew`: untracked or added
  */
 export function changedFiles() {
-  return git(['status', '--porcelain', '-uall'])
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => {
-      const status = line.slice(0, 2);
-      return { status, path: line.slice(3), isNew: status === '??' || status.includes('A') };
-    });
+  // -z: NUL-separated, paths never quoted. A rename/copy entry is followed by one extra
+  // entry holding the old path, which is skipped.
+  const entries = git(['status', '--porcelain', '-z', '-uall']).split('\0').filter(Boolean);
+  const changes = [];
+  for (let index = 0; index < entries.length; index++) {
+    const status = entries[index].slice(0, 2);
+    changes.push({ status, path: entries[index].slice(3), isNew: status === '??' || status.includes('A') });
+    if (/[RC]/.test(status)) index++;
+  }
+  return changes;
 }
 
 /**
@@ -96,6 +99,16 @@ export function block(reason) {
  * @param {string} text - the message for the model
  */
 export function addContext(text) {
-  console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } }));
+  remind('PostToolUse', text);
+}
+
+/**
+ * Non-blocking reminder: adds context for the model without stopping the event
+ * (unlike `block`, the prompt/turn still proceeds normally).
+ * @param {string} hookEventName - the event this hook was invoked for
+ * @param {string} text - the message for the model
+ */
+export function remind(hookEventName, text) {
+  console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: hookEventName, additionalContext: text } }));
   process.exit(0);
 }

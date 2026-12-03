@@ -128,13 +128,18 @@ What can be enforced mechanically is a hook, not a paragraph of prose — don't 
 as rules elsewhere, link here. All are Node scripts without dependencies; `lib.mjs` holds the
 shared helpers.
 
-- `guard.mjs` (PreToolUse, Edit/Write): denies edits on `master`; asks before touching
+- `guard.mjs` (PreToolUse, Edit/Write): denies edits on `master` and asks on a detached HEAD
+  (the branch can't be told, so it isn't assumed safe); asks before touching
   `scripts/`, `appstore/`, `Design/`, `package.json` and `package-lock.json`.
 - `postedit.mjs` (PostToolUse, Edit/Write): runs `prettier --write` and `eslint --quiet` on a
   touched `src/**/*.{js,svelte}` file and reports lint errors back.
-- `context.mjs` (UserPromptSubmit + Stop): past 600k tokens of context (read from the
-  transcript's last usage) it asks once for a handover note and refuses new prompts; `--force`
-  in a prompt lets one through. The limit is `LIMIT_TOKENS` in the script.
+- `context.mjs` (UserPromptSubmit + Stop): reads the context size from the transcript's last
+  usage. At 200k (`WARN_LOW`) it reminds the model once to suggest `/savelogs`; at 400k
+  (`WARN_HIGH`) once to run it; past 600k (`LIMIT_TOKENS`) the Stop hook asks once for
+  `/savelogs` and a handover, and new prompts are refused (`--force` in a prompt lets one
+  through). Thresholds are constants in the script.
+- `session-start.mjs` (SessionStart): puts `dev_logs/dev_logs.md` into context, so a session
+  starts knowing what's open (`.claude/rules/dev-logs.md`).
 - `stop.mjs` (Stop): a new non-test `src/` file that starts a new directory, or lands in
   `services/`, `capacitor/`, `lib/state/` or `views/`, and has no doc page (`harness/`,
   `.claude/rules/`, `docs/`) written after it is reported once per session — a new component in
