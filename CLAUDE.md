@@ -25,15 +25,13 @@ The harness lives in two places:
 
 1. **Work on `features` (admin) or a `feature/<name>` / `fix/<name>` branch made from it
    (everyone else). Never `master`.** On the wrong branch, stop and give the human the
-   command — the agent never creates or switches branches, and never pushes. See
-   `harness/git-workflow.md` → "Which branch".
-2. **No patches, no commits: write changes straight into the working tree.** The human
-   reviews with `git diff` and commits themselves. Never run `git commit`, never `git push`,
-   never run a release/publish script (`.claude/settings.json` denies these too). New
-   features, tests, extensions and refactoring — start them without asking; **a bug fix —
-   describe it and ask first**. Either way, **after each step stop with a short report and
-   wait** before starting the next one. Draft a commit message only when asked. See
-   `harness/git-workflow.md`.
+   command. See `harness/git-workflow.md` → "Which branch".
+2. **Write changes straight into the working tree; the human reviews and commits.** The
+   agent never commits, pushes, switches branches or runs a release script — the full list is
+   `harness/git-workflow.md` → "What the agent never does". New features, tests, extensions
+   and refactoring — start them without asking; **a bug fix — describe it and ask first**.
+   Either way, **after each step stop with a short report and wait** before starting the next
+   one. Draft a commit message only when asked. See `harness/git-workflow.md`.
 3. **Never break what already works.** Before changing shared code (a service, a state
    module, a builder, a widely-used component), find out what currently depends on it and
    check what the existing tests cover. After the change, the full existing suite must still
@@ -79,8 +77,9 @@ The harness lives in two places:
 - Legacy zones: none at the moment — every file follows the harness. Code found not to follow
   it is listed, with the reference implementations to copy from instead, in
   `harness/code-style.md` → "Leave old code alone".
-- Tests: `npm test` (Vitest). Every area with logic is covered; known bugs are pinned with
-  `it.fails` and logged in `BUGS.md` — see `harness/testing.md`.
+- Tests: `npm test` (Vitest). Every area with logic is covered. A bug found while testing
+  is pinned with `it.fails` and logged in `BUGS.md` (both exist only while a bug is open) —
+  see `harness/testing.md`.
 - **Offline app, single local user, no backend** — `harness/architecture.md` →
   "Operating context". **Android first**, iOS by a separate contributor; phones can be slow
   — `harness/architecture.md` → "Platforms", `harness/performance.md`.

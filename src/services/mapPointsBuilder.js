@@ -23,8 +23,8 @@
  *       - `i18n.title(item)`        -> string shown as marker/label title
  *       - `i18n.popupLink()`        -> string shown as popup link text
  *
- * Typical usage (inside a Map.svelte component):
- *
+ * @example
+ * // Inside a Map.svelte component:
  *   const builder = MapPointsBuilder.create()
  *     .withMap(map)
  *     .withData(articlesMeta)

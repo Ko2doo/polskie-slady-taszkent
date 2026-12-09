@@ -20,39 +20,10 @@ tested at the logic level with recorder mocks of the engine — not line by line
 
 ## Bug log (`BUGS.md`)
 
-Bugs found while writing tests are tracked in `BUGS.md` at the repo root so they survive
-between sessions. It is **not** imported into `CLAUDE.md` — read it only when the task is
-about bugs (or before adding to it, to avoid duplicates).
-
-1. **Found a bug while testing:** don't fix it silently (bug fixes need a go-ahead,
-   `harness/git-workflow.md`). Write the test for the *correct* behavior as `it.fails(...)`
-   with a `// BUG: ...` comment saying what's wrong and "remove `.fails` once fixed" — once
-   fixed, it turns red by itself, the reminder to drop `.fails`; check it really flips by
-   applying the fix temporarily. Report it to the human and append an entry to `BUGS.md`:
-   next free `BUG-N` id, title, status `open`, **Where** (file:line), **What** (what breaks
-   and when), **Test** (test file + test name, or "none" if there's no behavior to test),
-   **Fix** (the minimal fix). If the file doesn't exist, create it with this header:
-   ```markdown
-   # Known bugs
-
-   Working log of bugs found while covering the project with tests. Lifecycle and rules:
-   `harness/testing.md` → "Bug log". Temporary: deleted once every entry is fixed and the fix
-   summary has been handed over for the commit.
-
-   Status: `open` (pinned by an `it.fails` test, code untouched) → `fixed` (code fixed, `.fails`
-   removed, suite green, a **Fixed:** line saying what changed — the source for the final commit
-   message).
-   ```
-   and add its line to the root tree in `.claude/rules/repository-layout.md`
-   (`├── BUGS.md  # temporary bug log (harness/testing.md → "Bug log")`).
-2. **Asked to fix the bugs** (that request is the go-ahead bug fixes otherwise need): for
-   each entry — apply the fix, remove `.fails` (or add the missing test), run the full
-   suite, set the status to `fixed` and add a **Fixed:** line (date + what actually changed,
-   one or two lines) — the wrap-up commit message is assembled from those lines.
-3. **Asked to wrap up:** produce the commit message for the fixes (format in
-   `harness/git-workflow.md`, `FIX:` prefix, one bullet per `BUG-N`), hand it over, then
-   delete `BUGS.md` (and its line in the root tree of `.claude/rules/repository-layout.md`) — only
-   once every entry is `fixed`; otherwise list what's still open and keep the file.
+A bug found while writing tests is not fixed silently: it is pinned with an `it.fails` test
+and logged in `BUGS.md`, and the human decides when it gets fixed. The procedure (entry
+format, fixing, wrap-up) is in `.claude/rules/testing-details.md` → "Bug log" — read it
+before pinning or fixing a bug.
 
 ## The non-negotiable rule
 

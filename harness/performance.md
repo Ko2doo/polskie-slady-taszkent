@@ -45,7 +45,9 @@ synchronous decode, or a few hundred KB to the initial bundle is not small on a 
   imported where it's used, not pulled into a shared/eagerly-loaded module, so routes that
   don't need it don't pay for it.
 - Prefer a dynamic `import()` for anything heavy that isn't needed on first paint — a
-  fullscreen viewer, an editor dialog, a rarely-used screen.
+  fullscreen viewer, an editor dialog. **Not the screens:** `src/Routes.js` imports every
+  screen statically on purpose — a lazily loaded route breaks the Android back button and
+  the active-link highlight — so don't turn a route's component into a dynamic import.
 - A library's CSS, if it ships one, goes through `src/App.css` once (see the Swiper /
   maplibre-gl precedent there) rather than duplicated as a side-effect import in every
   component that happens to use the library.
