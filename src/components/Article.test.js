@@ -5,8 +5,11 @@ import { articlePopupState } from '@/lib/state/article.svelte';
 import { articlesMeta } from '@/data/articles';
 import { overlayState } from '@/store/ui/overlayController';
 import { i18nStub } from '@/test/i18nStub';
+import { errorToast } from '@/store/ui/errorToast';
+import { copyText } from '@/capacitor/services/clipboard';
 import Article from '@/components/Article.svelte';
 
+vi.mock('@/capacitor/services/clipboard', () => ({ copyText: vi.fn(async () => {}) }));
 vi.mock('@mateothegreat/svelte5-router', () => ({ goto: vi.fn() }));
 // Custom points come from a fixed list (customPointsState.test.js covers the real state)
 const customPoints = vi.hoisted(() => new Map());
@@ -116,6 +119,67 @@ describe('Article', () => {
 
     const [lat, lon] = place.coords;
     expect(goto).toHaveBeenCalledWith(`/?lon=${lon}&lat=${lat}`);
+  });
+
+  describe('a burial (not on the map)', () => {
+    const burial = articlesMeta.find((meta) => meta.category === 'burials');
+    const coordsButton = () =>
+      [...document.body.querySelectorAll('button')].find((button) => button.textContent.includes(', '));
+    let toasts;
+    let unsubscribe;
+
+    beforeEach(() => {
+      copyText.mockClear();
+      errorToast.hide();
+      unsubscribe = errorToast.subscribe((state) => (toasts = state));
+    });
+
+    afterEach(() => unsubscribe());
+
+    it('shows the coordinates and the copy hint, and no "to the map" button', () => {
+      open(burial.id);
+
+      expect(coordsButton().textContent.trim()).toBe(burial.coords.join(', '));
+      expect(document.body.textContent).toContain('ui:hints:copyCoordinates');
+      expect(toMapButton()).toBeUndefined();
+    });
+
+    it('keeps every digit of the coordinates, nothing rounded', () => {
+      const chirakchi = articlesMeta.find((meta) => meta.id === 'b05');
+      open(chirakchi.id);
+
+      expect(coordsButton().textContent.trim()).toBe('39.03656538491398, 66.57843658144093');
+    });
+
+    it('a tap on the coordinates copies them and tells so', async () => {
+      open(burial.id);
+
+      coordsButton().click();
+      await vi.waitFor(() => expect(toasts.content).toContain('ui:toasts:coordinatesCopied'));
+
+      expect(copyText).toHaveBeenCalledExactlyOnceWith(burial.coords.join(', '));
+      expect(toasts.kind).toBe('info');
+    });
+
+    it('a refused copy shows an error', async () => {
+      copyText.mockRejectedValueOnce(new Error('denied'));
+      open(burial.id);
+
+      coordsButton().click();
+      await vi.waitFor(() => expect(toasts.content).toContain('errors:coordinatesCopyFailed'));
+
+      expect(toasts.kind).toBe('error');
+    });
+  });
+
+  it('other articles and custom points show no coordinates block', () => {
+    const place = articlesMeta.find((meta) => meta.category !== 'burials');
+
+    open(place.id);
+    expect(document.body.textContent).not.toContain('ui:hints:copyCoordinates');
+
+    open(CUSTOM_ID);
+    expect(document.body.textContent).not.toContain('ui:hints:copyCoordinates');
   });
 
   it('the back link closes the popup', () => {

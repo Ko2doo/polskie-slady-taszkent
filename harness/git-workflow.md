@@ -21,7 +21,7 @@
 
 ## Changes go straight into the working tree
 
-- **No patch files, no commits.** The agent writes code, tests and harness changes directly
+- **No patch files.** The agent writes code, tests and harness changes directly
   into the working tree; the human reviews with `git diff` / `git status` and commits.
   Every change stays reversible by the human (`git restore <file>`, `git clean`).
 - Keep each step coherent the way a commit would be — one logical change, buildable and
@@ -37,7 +37,7 @@
   refactoring.
 - **Ask before changing code: fixing a bug.** Describe the bug (where, what breaks, a
   minimal fix) and wait for the go-ahead; until then pin it with an `it.fails` test
-  (`harness/testing.md` → "Bug log") and leave the code as is. A bug in code the agent
+  (`.claude/rules/testing-details.md` → "Bug log") and leave the code as is. A bug in code the agent
   itself wrote in the current, uncommitted step is not this case — just fix it.
 - **Ask before installing a dependency:** `.claude/rules/dependencies.md`.
 - **After every step, stop with a short report and wait** for the human before starting the
@@ -96,8 +96,4 @@ UPD: Add cover-photo switching to the marker editor
 
 ## Release / tag messages
 
-Prepared when asked, **never executed**. In English. Longer than a commit message, under
-headings (what's new, fixes, anything migration-relevant), for someone who didn't watch the
-feature get built. Keep user-facing changes (a store listing has a hard length limit and an
-audience that doesn't care about an internal refactor) apart from internal ones; a GitHub
-release can carry both, clearly separated.
+Prepared when asked, **never executed**. The format is in `.claude/rules/release-messages.md`.

@@ -118,7 +118,7 @@ describe('Handbook', () => {
     const heroes = articlesMeta.filter((meta) => meta.category === 'heroes');
 
     const radios = [...panel.querySelectorAll('input[type="radio"]')];
-    radios[1].click(); // [all, heroes, places]
+    radios[2].click(); // [all, burials, heroes, places]
     flushSync();
     await settle();
 

@@ -30,6 +30,12 @@ export default {
     { id: 'appLocales', title: 'Переводы текстов', description: 'Мария Кучерова, Саёра Ташпулатова, Агнешка Микулец' },
     { id: 'appPhotos', title: 'Фото', description: 'Данил Сдитанов, Google Maps, Интернет' },
     {
+      id: 'appSources',
+      title: 'Источники',
+      description:
+        'Описания мест захоронений в Янгиюле и Алмазаре подготовлены на основе справочника «Cmentarze w Uzbekistanie» (cmentarzewuzbekistanie.org.pl), который ведётся при участии Музея Второй мировой войны в Гданьске, Музея Памяти Сибири в Белостоке и Посольства Республики Польша в Ташкенте.',
+    },
+    {
       id: 'appTesters',
       title: 'Тестеры',
       description:
@@ -63,6 +69,7 @@ export default {
         'Данные карты © участники OpenStreetMap',
         'Отрисовка карты выполняется с использованием MapLibre GL',
         'Офлайн-тайлы созданы с помощью Protomaps и PMTiles',
+        'Описания мест захоронений: cmentarzewuzbekistanie.org.pl',
         'Этот проект имеет открытый исходный код и распространяется по лицензии MIT.',
       ],
     },

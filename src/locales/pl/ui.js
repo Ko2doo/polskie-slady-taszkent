@@ -13,6 +13,7 @@ export default {
           all: 'Wszystkie',
           places: 'Miejsca',
           heroes: 'Bohaterowie',
+          burials: 'Pochówki',
         },
       },
     },
@@ -69,11 +70,13 @@ export default {
   },
   hints: {
     enableGPSManually: 'Otwórz ustawienia urządzenia > Aplikacje > Polskie Slady > Uprawnienia > Lokalizacja',
+    copyCoordinates: 'Dotknij, aby skopiować współrzędne',
   },
   toasts: {
     exitApp: 'Naciśnij „Wstecz” jeszcze raz, aby wyjść',
     errorScope: 'Moduł: {{scope}}',
     errorCode: 'Kod: {{code}}',
+    coordinatesCopied: 'Współrzędne skopiowane',
   },
   dialogue: {
     hello: 'Halo, Świat!',

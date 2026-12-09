@@ -13,6 +13,7 @@ export default {
           all: 'Все',
           places: 'Места',
           heroes: 'Герои',
+          burials: 'Захоронения',
         },
       },
     },
@@ -69,11 +70,13 @@ export default {
   },
   hints: {
     enableGPSManually: 'Откройте настройки устройства > Приложения > Polskie Slady > Разрешения > Местоположение',
+    copyCoordinates: 'Нажмите, чтобы скопировать координаты',
   },
   toasts: {
     exitApp: 'Нажмите назад ещё раз чтобы выйти',
     errorScope: 'Модуль: {{scope}}',
     errorCode: 'Код: {{code}}',
+    coordinatesCopied: 'Координаты скопированы',
   },
   dialogue: {
     hello: 'Привет, Мир!',

@@ -92,9 +92,11 @@ reactive), `previews`, `showPreview(point)`.
 
 - `getCurrentMapTheme()` returns `'light'` or `'dark'` from `themeManager`.
 - `buildMapStyle(theme, lang)` builds the MapLibre style (`services/mapStyle.js`).
-- `createThemeController({ map, i18n, onStyleRestored })` subscribes to `themeManager` and calls
-  `map.setStyle()` when the theme changes. The label language comes from `i18n` when the style
-  is built. Once the new style has loaded, the controller calls `onStyleRestored(version)`. It
+- `createThemeController({ map, i18n, onStyleRestored })` subscribes to `themeManager` and to
+  `i18n`'s `languageChanged` event and calls `map.setStyle()` when the theme or the language
+  changes: the label language is baked into the style. `init(builtWith, builtLanguage)` applies
+  at once a theme or language that changed while the map loaded (the map mounts under the
+  onboarding, where the language is picked). Once the new style has loaded, the controller calls `onStyleRestored(version)`. It
   doesn't know what's on the map: putting it back is the session's job.
 
 ```js
@@ -116,7 +118,7 @@ Assembles the builders from `services/` with the screen's configs:
 ```js
 const builder = createMapPointsBuilder({
   map,
-  data: articlesMeta,
+  data: articlesMeta.filter(isOnMap), // articles with `onMap: false` (burials) stay off the map
   i18n,
   popupTrigger: (id) => articlePopupState.open(id),
   isPopupEnabled,

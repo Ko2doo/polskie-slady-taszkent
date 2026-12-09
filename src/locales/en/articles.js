@@ -73,4 +73,89 @@ export default {
     description:
       'The construction of the Catholic Church in Tashkent began in 1912 on the initiative of Father Justinas Bonaventura Pranaitis, based on a design by the renowned Polish architect Ludwik Panchaevich. <br><br> Until 1915, the church was built by members of Tashkent’s Catholic community. Later, Catholic prisoners of war from the Austro-Hungarian army voluntarily joined the construction; among them were highly skilled engineers, sculptors, and stonemasons. <br><br> By 1917, the church was nearly complete, but the Bolsheviks came to power in Tashkent, and construction was halted. <br><br> From 1925 to 1976, the unfinished church was used as various storage facilities. During this period, all sculptures inside the building were looted or destroyed. <br><br> In 1976, the authorities began restoration of the building, which was transferred to the Ministry of Culture of the Uzbek SSR, and in 1981 it was declared an architectural and historical monument. <br><br> After the collapse of the USSR, by decision of the Government of the Republic of Uzbekistan, the cathedral building was returned to the Catholic parish of Tashkent in 1992. It has now been reconstructed and is used for its original purpose.',
   },
+  b01: {
+    title: 'Memorial to Polish soldiers in Yangiyul',
+    description:
+      'Yangiyul, whose name means “new road” in Uzbek, lies some thirty kilometres from Tashkent. In 1942 it became the seat of the command and staff of the Polish Army in the USSR, and with them came volunteers of the Women’s Auxiliary Service and the junaks — teenagers and young men attached to the army. <br><br> While the Polish units and auxiliary services were stationed here, at least 39 people died: 32 soldiers, two women volunteers and five junaks. <br><br> The military cemetery laid out by the command was liquidated in 1997. The exhumed remains were laid to rest anew beneath a monument on the grounds of a former vehicle depot, where a driving school stands today.',
+  },
+  b02: {
+    title: 'Olmazor (formerly Vrievskyi): burial site I',
+    description:
+      'Olmazor, formerly known as Vrievskyi, lies not far from Tashkent. In 1942 a school for junaks and cadets, an army training centre and a military hospital — housed in the school building — were established here, together with boarding homes and shelters for children. <br><br> The cemetery arose near the railway station; research indicates that the Polish plot lay within the grounds of an Orthodox cemetery. <br><br> Through the efforts of the Council for the Protection of Memory of Struggle and Martyrdom, a monument now stands here, and plaques preserve the names of the fallen. <br><br> The second place of remembrance is nearby: see “Olmazor (formerly Vrievskyi): burial site II”.',
+  },
+  b03: {
+    title: 'Olmazor (formerly Vrievskyi): burial site II',
+    description:
+      'The second Polish burial site in Olmazor also lies near the railway station and, like the first, occupied part of an Orthodox cemetery. In 1942 the town housed a school for junaks, an army training centre and a military hospital. <br><br> Thanks to the Council for the Protection of Memory of Struggle and Martyrdom, a monument stands here, and plaques record the names of 46 people who died: twelve soldiers, one volunteer of the Women’s Auxiliary Service and thirty-three junaks.',
+  },
+  b04: {
+    title: 'Beshkent: Polish burial site',
+    description:
+      'According to local residents, the cemetery in Beshkent was established in 1942. Polish citizens are believed to rest here, but their names have still not been established. <br><br> In 2010 the Council for the Protection of Struggle and Martyrdom Memorials restored the cemetery and put it in order.',
+  },
+  b05: {
+    title: 'Chirakchi: Polish burial site',
+    description:
+      'In the first half of 1942 the 18th Infantry Regiment of the 6th Infantry Division was stationed in Chirakchi. Between March and August at least eleven Polish servicemen died here — privates, a corporal and a sergeant. <br><br> They were buried in a separate plot of the Orthodox cemetery. In 2001, through the efforts of the Council for the Protection of Struggle and Martyrdom Memorials, the plot was restored and put in order.',
+  },
+  b06: {
+    title: 'Galabulag: Polish burial site',
+    description:
+      'The Galabulag cemetery lies at the foot of a hill. Local residents say that during the war a Polish settlement and a village cemetery stood on this spot; there is no documentary evidence of this. <br><br> The same accounts say that about a hundred Polish citizens rest here. The Council for the Protection of Struggle and Martyrdom Memorials decided to fence the cemetery and give it the same appearance as the other Polish necropolises in Uzbekistan.',
+  },
+  b07: {
+    title: 'Guzar: Polish cemetery',
+    description:
+      'In 1942 Guzar housed an army organisation centre, a school for junaks, Military Hospital No. 2 and units of the Women’s Auxiliary Service. Sanitary conditions were appalling: in March 1942 alone 374 people died of typhus. The Polish command regarded Guzar as the worst place the Soviet authorities had assigned to the Polish army anywhere in the USSR. <br><br> Today it is the largest Polish cemetery in Uzbekistan, where more than 660 soldiers, junaks and volunteers rest. <br><br> In 2001, with the help of the Council for the Protection of Struggle and Martyrdom Memorials, the cemetery was repaired and put in order. In April 2007 it was consecrated in the Catholic rite — symbolically, the blessing extends to all the Uzbek cemeteries restored in 2001.',
+  },
+  b08: {
+    title: 'Karshi: Polish burial site',
+    description:
+      'In 1942 Karshi was home to many Polish units: an army organisation centre, a field court, a school for junaks, a divisional school for infantry cadets, Reinforcement Command No. 7, a reconnaissance detachment, a field hospital and a reserve centre of the Women’s Auxiliary Service. <br><br> At least 42 Polish soldiers who died between March and May 1942 were buried in the city’s Orthodox cemetery. In 2010, through the efforts of the Council for the Protection of Struggle and Martyrdom Memorials, the plot was restored.',
+  },
+  b09: {
+    title: 'Kitab: Polish burial site',
+    description:
+      'In 1942 the 16th Infantry Regiment was stationed in Kitab. A military hospital was set up in the local school for sick Polish soldiers; at least 207 people died there between February and August 1942 — soldiers, junaks and volunteers. <br><br> Two necropolises are known: one at the present site and another near the railway station. In 2001, through the efforts of the Council for the Protection of Struggle and Martyrdom Memorials, the burial places were put in order and a list of those buried was compiled.',
+  },
+  b10: {
+    title: 'Shahrisabz: Polish burial site',
+    description:
+      'In 1942 Shahrisabz hosted the command and staff of the 6th Infantry Division, its units, a cadet school, a signals battalion, junak detachments and volunteers of the Women’s Auxiliary Service. <br><br> The dead were buried on a plot that was built over with a school in the 1970s; the soldiers’ remains were then moved to the city centre. The names of 256 people buried here — soldiers, junaks and volunteers — have been established. <br><br> In 2001, thanks to the Council for the Protection of Struggle and Martyrdom Memorials, the burial site was restored and put in order.',
+  },
+  b11: {
+    title: 'Yakkabag: Polish burial site',
+    description:
+      'In 1942 the 17th Infantry Regiment and the 6th Light Artillery Regiment of the 6th Infantry Division were stationed in the village of Yakkabag, together with an army reserve centre and a school for junaks. Sixteen people died during that time. <br><br> The cemetery where they were buried was fenced in 1998, and in 2001, on the initiative of the Council for the Protection of Struggle and Martyrdom Memorials, it was restored and put in order.',
+  },
+  b12: {
+    title: 'Karmana: Polish burial site',
+    description:
+      'The 7th Infantry Division was formed and stationed in Karmana, and Epidemic Hospital No. 2 was located here too. Appalling sanitary conditions and a shortage of medicine led to a typhus outbreak: in March 1942, 73.2% of the division’s personnel were ill with it. <br><br> More than 207 people are buried in the town cemetery — servicemen, volunteers, junaks and civilians; the dates of death fall between February and August 1942. The necropolis was once surrounded by an earthen rampart, and in 2001, through the efforts of the Council for the Protection of Struggle and Martyrdom Memorials, it was restored and put in order.',
+  },
+  b13: {
+    title: 'Karmana station: Polish burial site',
+    description:
+      'Karmana station is tied to the same events as the town itself: the 7th Infantry Division was formed here, Epidemic Hospital No. 2 operated nearby, and typhus, brought on by harsh sanitary conditions and a lack of medicine, claimed many lives. <br><br> The Polish plot lies in the Orthodox cemetery not far from the railway station. More than 444 people rest here — servicemen, volunteers, junaks and a representative of the Polish Red Cross; most of them died in 1942. In 2001 the plot was restored and put in order through the efforts of the Council for the Protection of Struggle and Martyrdom Memorials.',
+  },
+  b14: {
+    title: 'Konimex: Polish burial site',
+    description:
+      'Units of the 7th Infantry Division were stationed in Konimex. The Polish military plot lies within a mixed Orthodox and Muslim cemetery. <br><br> Here rest 337 servicemen who died roughly between February and August 1942, and one woman volunteer. It is one of the largest Polish military cemeteries in Uzbekistan. In 2001, through the efforts of the Council for the Protection of Struggle and Martyrdom Memorials, the plot was restored and put in order.',
+  },
+  b15: {
+    title: 'Narpay: Polish burial site',
+    description:
+      'The Polish cemetery in Narpay was laid out within an older mixed Orthodox and Muslim cemetery. About fifty Polish citizens are buried here, mostly servicemen who died between February and May 1942. <br><br> In 2010, through the efforts of the Council for the Protection of Struggle and Martyrdom Memorials, the monument in the cemetery was restored and put in order.',
+  },
+  b16: {
+    title: 'Margilan: Polish burial site',
+    description:
+      'From the second half of January 1942 the 9th Infantry Division of the Polish Army in the USSR was formed in Margilan. During its stay in the city servicemen and volunteers died — 50 people in all, 43 soldiers and seven volunteers; the dates of death fall between February and June 1942. <br><br> The Polish graves lie in the city’s Khoja Eghiz cemetery, in a separate square on the right-hand side. In 2010, with the help of the Council for the Protection of Struggle and Martyrdom Memorials, the cemetery grounds were restored.',
+  },
+  b17: {
+    title: 'Tashlak: Polish burial site',
+    description:
+      'The cemetery in Tashlak grew up on the site of a military hospital that operated here in 1942. While the Polish units were in the town, 24 people died — 23 soldiers and one junak; most of the dates of death fall between March and July. <br><br> After the war the cemetery was destroyed and a vehicle depot was built on its site. In 2010, through the efforts of the Council for the Protection of Struggle and Martyrdom Memorials, it was restored and put in order.',
+  },
 };

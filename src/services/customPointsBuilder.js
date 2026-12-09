@@ -31,8 +31,13 @@
  *   - `i18n` provides translation functions:
  *       - `i18n.popupLink()` -> string shown as popup link text
  *
- * Typical usage (inside a Map.svelte component):
+ * Note:
+ *   Changing the map style (theme switch) removes all images, sources and layers.
+ *   After the new style is loaded call setStyleVersion() and init() again,
+ *   already created points will be restored from memory.
  *
+ * @example
+ * // Inside a Map.svelte component:
  *   const builder = CustomPointsBuilder.create()
  *     .withMap(map)
  *     .withStyleVersion(styleVersion)
@@ -55,11 +60,6 @@
  *   const pointId = builder.getPointIdAt(e.point);
  *   builder.updatePoint({ id, title });
  *   builder.removePoint(id);
- *
- * Note:
- *   Changing the map style (theme switch) removes all images, sources and layers.
- *   After the new style is loaded call setStyleVersion() and init() again,
- *   already created points will be restored from memory.
  *
  * @class CustomPointsBuilder
  */

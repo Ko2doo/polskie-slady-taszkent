@@ -13,6 +13,7 @@ export default {
           all: 'All',
           places: 'Places',
           heroes: 'Heroes',
+          burials: 'Burials',
         },
       },
     },
@@ -69,11 +70,13 @@ export default {
   },
   hints: {
     enableGPSManually: 'Open device settings > Apps > Polskie Slady > Permissions > Location',
+    copyCoordinates: 'Tap to copy the coordinates',
   },
   toasts: {
     exitApp: 'Press Back again to exit',
     errorScope: 'Module: {{scope}}',
     errorCode: 'Code: {{code}}',
+    coordinatesCopied: 'Coordinates copied',
   },
   dialogue: {
     hello: 'Hello, World!',

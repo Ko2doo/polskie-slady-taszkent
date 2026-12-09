@@ -56,8 +56,9 @@ A new screen: add its component to `src/Routes.js`, give it this same `$effect` 
       file, nowhere else. The tiles load while the style is built; saved points go on the map
       at once and their covers follow (`showPreview()`, also used by the editor after a save).
     - `MapLifecycle.svelte.js`, `MapTheme.svelte.js` — the steps the session uses: map
-      instance, tiles protocol and their cleanup; light/dark style switching
-      (`services/mapStyle.js`). `getCurrentMapTheme()`/`buildMapStyle()` build the first style
+      instance, tiles protocol and their cleanup; light/dark and language style switching
+      (`services/mapStyle.js`; the labels' language is part of the style, so a `languageChanged`
+      rebuilds it like a theme switch does). `getCurrentMapTheme()`/`buildMapStyle()` build the first style
       before any controller exists; the theme controller is created once, with the map. It
       knows nothing about what's on the map: once a new style has loaded it calls
       `onStyleRestored(version)`, and the session's `restoreAfterStyleChange()` puts every
@@ -137,4 +138,7 @@ A new screen: add its component to `src/Routes.js`, give it this same `$effect` 
 - `components/Article.svelte` (the historical-place/custom-marker article popup) is also
   rendered from `App.svelte`, driven by the module-singleton `articlePopupState`
   (`lib/state/article.svelte.js`), opened from either `Handbook` or the map popup — one
-  popup instance, whichever screen triggered it.
+  popup instance, whichever screen triggered it. A burial (`category: 'burials'`, `onMap: false`
+  in `articlesMeta`) has no "show on map" button; it shows its coordinates (`lat, lon`, every digit of the data) instead, a tap copies
+  them (`capacitor/services/clipboard.js`, an info toast). `isOnMap()` from `data/articles.js` is the one test
+  of "on the map" — the map screen's builder input and the routing test both use it.

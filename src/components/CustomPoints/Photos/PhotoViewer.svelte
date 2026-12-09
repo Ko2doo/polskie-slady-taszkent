@@ -29,12 +29,12 @@
   <div use:portal class="fixed inset-0 z-50 bg-black" role="dialog" aria-modal="true">
     <button
       type="button"
-      class="absolute right-4 top-safe-4 z-10 flex size-10 items-center
+      class="absolute right-4 top-safe-6 z-10 flex size-12 items-center
              justify-center rounded-full bg-black/50 text-white"
       aria-label={$i18n.t("ui:photoViewer:close")}
       onclick={() => onClose?.()}
     >
-      <Close className="size-5" />
+      <Close className="size-6" />
     </button>
 
     {#if photos.length > 1}

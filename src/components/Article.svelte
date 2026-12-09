@@ -4,15 +4,20 @@
    */
   import { Popup, Page, Navbar, NavbarBackLink, Block, Button } from "konsta/svelte";
 
-  import { articlesMeta } from "@/data/articles";
+  import { articlesMeta, isOnMap } from "@/data/articles";
   import { articlePopupState } from "@/lib/state/article.svelte";
   import { customPointsState } from "@/lib/state/customPointsState.svelte";
+  import { errorToast } from "@/store/ui/errorToast";
+  import { copyText } from "@/capacitor/services/clipboard";
+  import { createLogger, IS_DEBUG } from "@/utils/debugMode";
 
   // Router
   import { goto } from "@mateothegreat/svelte5-router";
 
   import ArrowRightIcon from "@/lib/icons/ArrowRightIcon.svelte";
   import PhotoSlider from "@/components/CustomPoints/Photos/PhotoSlider.svelte";
+
+  const articleLogger = createLogger("Article");
 
   let { i18n } = $props();
 
@@ -38,6 +43,8 @@
         text: customPoint.description,
         isHtml: false,
         coords: [customPoint.coords.lat, customPoint.coords.lng], // [lat, lon] like in articlesMeta
+        isOnMap: true,
+        showCoords: false,
       };
     }
 
@@ -53,8 +60,24 @@
       text: $i18n.t(`articles:${meta.id}:description`),
       isHtml: true,
       coords: meta.coords,
+      isOnMap: isOnMap(meta),
+      // Only burials: they are not on the map, so the coordinates are how a visitor finds the place
+      showCoords: meta.category === "burials" && Boolean(meta.coords),
     };
   });
+
+  /** "lat, lon" with every digit of the source data: never rounded, the burial coordinates are sensitive */
+  const coordsText = $derived(article?.showCoords ? article.coords.join(", ") : "");
+
+  async function copyCoords() {
+    try {
+      await copyText(coordsText);
+      errorToast.info($i18n.t("ui:toasts:coordinatesCopied"));
+    } catch (error) {
+      IS_DEBUG && articleLogger.error("Copying the coordinates failed", error);
+      errorToast.error($i18n.t("errors:coordinatesCopyFailed"), { scope: "Article" });
+    }
+  }
 
   function getToMap(coords) {
     const [lat, lon] = coords;
@@ -104,20 +127,33 @@
           {/if}
         </p>
 
-        <Button
-          small
-          raised
-          rounded
-          class="k-color-brand-blue mt-4 ml-auto w-auto justify-between text-md"
-          onClick={() => {
-            articlePopupState.close();
-            getToMap(article.coords);
-          }}
-        >
-          <span> {$i18n.t("ui:buttons:toMaps")} </span>
+        {#if article.showCoords}
+          <button
+            type="button"
+            class="mt-6 block w-full rounded-xl bg-neutral-100 px-4 py-3 text-center text-lg font-medium text-neutral-800 active:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:active:bg-neutral-700"
+            onclick={copyCoords}
+          >
+            {coordsText}
+          </button>
+          <p class="mt-1 text-center text-sm text-neutral-500">{$i18n.t("ui:hints:copyCoordinates")}</p>
+        {/if}
 
-          <ArrowRightIcon className="size-5" />
-        </Button>
+        {#if article.isOnMap}
+          <Button
+            small
+            raised
+            rounded
+            class="k-color-brand-blue mt-4 ml-auto w-auto justify-between text-md"
+            onClick={() => {
+              articlePopupState.close();
+              getToMap(article.coords);
+            }}
+          >
+            <span> {$i18n.t("ui:buttons:toMaps")} </span>
+
+            <ArrowRightIcon className="size-5" />
+          </Button>
+        {/if}
       </Block>
     {/if}
   </Page>
