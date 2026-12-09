@@ -19,6 +19,8 @@ Not routes but overlays rendered by `App.svelte`:
 - `components/Article.svelte` — the article popup, one for the whole app. Opened from
   `Handbook` and from a marker popup on the map through `articlePopupState`
   (`lib/state/article.svelte.js`). Shows both historical places and user markers.
+  A burial (`category: 'burials'`, `onMap: false`) has no "Show on map" button: it shows a block
+  with the coordinates (`lat, lon`, every digit of the data) instead, a tap copies them through `capacitor/services/clipboard.js` and shows an info toast.
 
 ## The screen pattern
 

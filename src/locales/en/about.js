@@ -42,6 +42,12 @@ export default {
       description: 'Danil Sditanov, Google Maps, Internet',
     },
     {
+      id: 'appSources',
+      title: 'Sources',
+      description:
+        'The descriptions of the burial sites in Yangiyul and Olmazor are based on the “Cmentarze w Uzbekistanie” (Cemeteries in Uzbekistan) reference at cmentarzewuzbekistanie.org.pl, a project involving the Museum of the Second World War in Gdańsk, the Museum of Siberian Memory in Białystok and the Embassy of the Republic of Poland in Tashkent.',
+    },
+    {
       id: 'appTesters',
       title: 'Testers',
       description:
@@ -75,6 +81,7 @@ export default {
         'Map data © OpenStreetMap contributors',
         'Map rendering powered by MapLibre GL',
         'Offline tiles generated using Protomaps and PMTiles',
+        'Burial site descriptions: cmentarzewuzbekistanie.org.pl',
         'This project is open source and the source code is released under the MIT License.',
       ],
     },

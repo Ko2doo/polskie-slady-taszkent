@@ -13,6 +13,7 @@ export default {
           all: 'Barchasi',
           places: 'Joylar',
           heroes: 'Qahramonlar',
+          burials: 'Dafn joylari',
         },
       },
     },
@@ -69,11 +70,13 @@ export default {
   },
   hints: {
     enableGPSManually: 'Qurilma sozlamalari > Ilovalar > Polskie Slady > Ruxsatlar > Joylashuv',
+    copyCoordinates: 'Koordinatalarni nusxalash uchun bosing',
   },
   toasts: {
     exitApp: 'Chiqish uchun yana bir marta Orqaga bosing',
     errorScope: 'Modul: {{scope}}',
     errorCode: 'Kod: {{code}}',
+    coordinatesCopied: 'Koordinatalar nusxalandi',
   },
   dialogue: {
     hello: 'Salom, Dunyo!',

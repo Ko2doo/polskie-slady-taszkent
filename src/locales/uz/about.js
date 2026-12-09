@@ -42,6 +42,12 @@ export default {
       description: 'Danil Sditanov, Google Maps, Internet',
     },
     {
+      id: 'appSources',
+      title: 'Manbalar',
+      description:
+        'Yangiyo‘l va Olmazordagi dafn joylari tavsifi «Cmentarze w Uzbekistanie» (O‘zbekistondagi qabristonlar) ma‘lumotnomasi (cmentarzewuzbekistanie.org.pl) asosida tayyorlangan; loyiha Gdanskdagi Ikkinchi jahon urushi muzeyi, Bialistokdagi Sibir xotirasi muzeyi va Polsha Respublikasining Toshkentdagi elchixonasi ishtirokida amalga oshiriladi.',
+    },
+    {
       id: 'appTesters',
       title: 'Sinovdan o‘tkazish',
       description:
@@ -75,6 +81,7 @@ export default {
         'Xarita ma’lumotlari © OpenStreetMap hamjamiyati',
         'Xarita tasviri MapLibre GL yordamida yaratiladi',
         'Oflayn xarita plitkalari Protomaps va PMTiles yordamida tayyorlangan',
+        'Dafn joylari tavsifi: cmentarzewuzbekistanie.org.pl',
         'Ushbu loyiha ochiq manbali bo‘lib, dastur kodi MIT litsenziyasi asosida tarqatiladi.',
       ],
     },

@@ -73,4 +73,89 @@ export default {
     description:
       'Budowę kościoła katalickiego w Taszkencie rozpoczęto w 1912 r. z inicjatywy księdza Justyna Bonawentury Pranaitisa, według projektu słynnego polskiego architekta Ludwika Panczakiewicza. <br><br> Do 1915 r. kościoł był budowany przez członków wspólnoty katolickiej w Taszkencie, a potem dobrowolnie przez katolickich jeńców wojennych z armii austro-węgierskiej, wśród których byli wysoko wykwalifikowani inżynierowie, rzeźbiarze i kamieniarze. <br><br> W 1917 roku świątynia była prawie gotowa, ale bolszewicy doszli do władzy w Taszkencie, co spowodowało zawieszenie prac budowlanych. <br><br> W latach 1925-1976, w niedokończonej świątyni, znajdowały się różne magazyny. W czasie kiedy świątynia była wykorzystywana do innych celów, wszystkie znajdujące się w niej rzeźby zostały skradzione albo zniszczone. <br><br> W 1976 r. władze rozpoczęły remont budynku, przekazanego Ministerstwu Kultury Uzbeckiej SRR, a w 1981 r. ogłosły go historycznym zabytkiem architektury. <br><br> Po rozpadzie ZSRR, decyzją rządu Uzbekistanu w 1992 r., kościół został zwrócony parafii katolickiej w Taszkencie. Obecnie zrekonstruowany jest uzywany zgodnie z jego przeznaczeniem.',
   },
+  b01: {
+    title: 'Pomnik polskich żołnierzy w Jangijulu',
+    description:
+      'Jangijul — w języku uzbeckim „nowa droga” — leży około trzydziestu kilometrów od Taszkentu. W 1942 roku stacjonowały tu dowództwo i sztab Armii Polskiej w ZSRR, a wraz z nimi ochotniczki Pomocniczej Służby Kobiet i junacy. <br><br> W czasie pobytu polskich jednostek i służb pomocniczych w mieście zmarło co najmniej 39 osób: 32 żołnierzy, dwie ochotniczki i pięciu junaków. <br><br> Cmentarz wojskowy, założony wówczas przez dowództwo, zlikwidowano w 1997 roku. Ekshumowane szczątki spoczęły ponownie pod pomnikiem na terenie dawnej bazy samochodowej, w której dziś mieści się szkoła nauki jazdy.',
+  },
+  b02: {
+    title: 'Olmazor (dawniej Wriewskij): miejsce pochówku I',
+    description:
+      'Olmazor, dawniej Wriewskij, leży niedaleko Taszkentu. W 1942 roku zorganizowano tu szkołę junaków i podchorążych, ośrodek wyszkolenia wojska oraz szpital wojskowy, który mieścił się w budynku szkoły, a także bursy i ochronki dla dzieci. <br><br> Cmentarz powstał nieopodal stacji kolejowej. Badania wskazują, że polska kwatera znajdowała się na terenie cmentarza prawosławnego. <br><br> Staraniem Rady Ochrony Pamięci Walk i Męczeństwa stanął tu pomnik, a na tablicach upamiętniono nazwiska poległych. <br><br> Drugie miejsce spoczynku znajduje się w pobliżu: zobacz „Olmazor (dawniej Wriewskij): miejsce pochówku II”.',
+  },
+  b03: {
+    title: 'Olmazor (dawniej Wriewskij): miejsce pochówku II',
+    description:
+      'Druga polska kwatera w Olmazorze leży również niedaleko stacji kolejowej i — podobnie jak pierwsza — znajdowała się na terenie cmentarza prawosławnego. W 1942 roku działały tu szkoła junaków, ośrodek wyszkolenia wojska i szpital wojskowy. <br><br> Dzięki Radzie Ochrony Pamięci Walk i Męczeństwa stoi tu pomnik, a na tablicach widnieją nazwiska 46 zmarłych: dwunastu żołnierzy, jednej ochotniczki Pomocniczej Służby Kobiet i trzydziestu trzech junaków.',
+  },
+  b04: {
+    title: 'Beszkent: polskie miejsce pochówku',
+    description:
+      'Według relacji miejscowych cmentarz w Beszkencie powstał w 1942 roku. Uważa się, że spoczywają tu obywatele polscy, lecz ich nazwiska do dziś nie zostały ustalone. <br><br> W 2010 roku staraniem Rady Ochrony Pamięci Walk i Męczeństwa cmentarz odnowiono i uporządkowano.',
+  },
+  b05: {
+    title: 'Czirakczi: polskie miejsce pochówku',
+    description:
+      'W pierwszej połowie 1942 roku w Czirakczi stacjonował 18. pułk piechoty 6. Dywizji Piechoty. W miesiącach od marca do sierpnia zmarło tu co najmniej jedenastu polskich żołnierzy — strzelców, kapral i sierżant. <br><br> Pochowano ich na wydzielonej kwaterze cmentarza prawosławnego. W 2001 roku staraniem Rady Ochrony Pamięci Walk i Męczeństwa kwaterę odnowiono i uporządkowano.',
+  },
+  b06: {
+    title: 'Gałabułak: polskie miejsce pochówku',
+    description:
+      'Cmentarz w Gałabułaku leży u podnóża wzgórza. Miejscowi opowiadają, że w czasie wojny stała tu polska osada i wiejski cmentarz; dokumenty tego nie potwierdzają. <br><br> Według tych samych relacji spoczywa tu około stu polskich obywateli. Rada Ochrony Pamięci Walk i Męczeństwa postanowiła ogrodzić cmentarz i nadać mu taki sam wygląd, jak innym polskim nekropoliom w Uzbekistanie.',
+  },
+  b07: {
+    title: 'Guzar: polski cmentarz',
+    description:
+      'W 1942 roku w Guzarze działały: ośrodek organizacyjny armii, szkoła junaków, Szpital Wojskowy nr 2 oraz oddziały Pomocniczej Służby Kobiet. Warunki sanitarne były straszne: w samym marcu 1942 roku na tyfus zmarły 374 osoby. Polskie dowództwo uważało Guzar za najgorsze miejsce, jakie władze sowieckie wyznaczyły Armii Polskiej na terenie ZSRR. <br><br> Dziś jest to największy polski cmentarz w Uzbekistanie — spoczywa na nim ponad 660 żołnierzy, junaków i ochotniczek. <br><br> W 2001 roku, przy wsparciu Rady Ochrony Pamięci Walk i Męczeństwa, cmentarz wyremontowano i uporządkowano. W kwietniu 2007 roku poświęcono go zgodnie z obrządkiem katolickim — symbolicznie poświęcenie to obejmuje wszystkie uzbeckie cmentarze odnowione w 2001 roku.',
+  },
+  b08: {
+    title: 'Karszi: polskie miejsce pochówku',
+    description:
+      'W 1942 roku w Karszi mieściły się liczne polskie jednostki: ośrodek organizacyjny armii, sąd polowy, szkoła junaków, dywizyjna szkoła podchorążych piechoty, Dowództwo Uzupełnień nr 7, oddział wywiadowczy, szpital polowy i zapasowy ośrodek Pomocniczej Służby Kobiet. <br><br> Co najmniej 42 polskich żołnierzy zmarłych od marca do maja 1942 roku pochowano na miejskim cmentarzu prawosławnym. W 2010 roku staraniem Rady Ochrony Pamięci Walk i Męczeństwa kwaterę odnowiono.',
+  },
+  b09: {
+    title: 'Kitab: polskie miejsce pochówku',
+    description:
+      'W 1942 roku w Kitabie stacjonował 16. pułk piechoty. W miejscowej szkole urządzono szpital wojskowy dla chorych polskich żołnierzy; od lutego do sierpnia 1942 roku zmarło tam co najmniej 207 osób — żołnierzy, junaków i ochotniczek. <br><br> Znane są dwie nekropolie: jedna w obecnym miejscu, druga w pobliżu dworca kolejowego. W 2001 roku staraniem Rady Ochrony Pamięci Walk i Męczeństwa miejsca pochówku uporządkowano i sporządzono listę pochowanych.',
+  },
+  b10: {
+    title: 'Szachrisabz: polskie miejsce pochówku',
+    description:
+      'W 1942 roku w Szachrisabzie mieściły się dowództwo i sztab 6. Dywizji Piechoty, jej oddziały, szkoła podchorążych, batalion łączności, oddziały junaków oraz ochotniczki Pomocniczej Służby Kobiet. <br><br> Zmarłych chowano na kwaterze, którą w latach 70. zabudowano szkołą; szczątki żołnierzy przeniesiono wówczas do centrum miasta. Udało się ustalić nazwiska 256 pochowanych — żołnierzy, junaków i ochotniczek. <br><br> W 2001 roku, dzięki Radzie Ochrony Pamięci Walk i Męczeństwa, miejsce pochówku odnowiono i uporządkowano.',
+  },
+  b11: {
+    title: 'Jakkabag: polskie miejsce pochówku',
+    description:
+      'W 1942 roku we wsi Jakkabag stacjonowały 17. pułk piechoty i 6. pułk artylerii lekkiej 6. Dywizji Piechoty, a także ośrodek armii zapasowej i szkoła junaków. W tym czasie zmarło szesnaście osób. <br><br> Cmentarz, na którym je pochowano, ogrodzono w 1998 roku, a w 2001 roku z inicjatywy Rady Ochrony Pamięci Walk i Męczeństwa odnowiono i uporządkowano.',
+  },
+  b12: {
+    title: 'Karmana: polskie miejsce pochówku',
+    description:
+      'W Karmanie formowała się i stacjonowała 7. Dywizja Piechoty, mieścił się tu również Szpital Epidemiczny nr 2. Okropne warunki sanitarne i brak lekarstw wywołały epidemię tyfusu: w marcu 1942 roku chorowało na niego 73,2% stanu osobowego dywizji. <br><br> Na cmentarzu miejskim pochowano ponad 207 osób — żołnierzy, ochotniczki, junaków i ludność cywilną; daty zgonów przypadają na okres od lutego do sierpnia 1942 roku. Nekropolię otaczał niegdyś wał, a w 2001 roku staraniem Rady Ochrony Pamięci Walk i Męczeństwa odnowiono ją i uporządkowano.',
+  },
+  b13: {
+    title: 'Stacja Karmana: polskie miejsce pochówku',
+    description:
+      'Stacja Karmana wiąże się z tymi samymi wydarzeniami co samo miasto: formowała się tu 7. Dywizja Piechoty, działał Szpital Epidemiczny nr 2, a tyfus, wywołany ciężkimi warunkami sanitarnymi i brakiem lekarstw, pochłonął wiele istnień. <br><br> Polska kwatera leży na cmentarzu prawosławnym niedaleko dworca kolejowego. Spoczywa tu ponad 444 osoby — żołnierze, ochotniczki, junacy i przedstawiciel Polskiego Czerwonego Krzyża; większość zmarła w 1942 roku. W 2001 roku staraniem Rady Ochrony Pamięci Walk i Męczeństwa kwaterę odnowiono i uporządkowano.',
+  },
+  b14: {
+    title: 'Konimech: polskie miejsce pochówku',
+    description:
+      'W Konimechu stacjonowały oddziały 7. Dywizji Piechoty. Polska kwatera wojskowa leży na terenie mieszanego cmentarza prawosławno-muzułmańskiego. <br><br> Spoczywa tu 337 żołnierzy zmarłych mniej więcej od lutego do sierpnia 1942 roku oraz jedna ochotniczka. To jeden z największych polskich cmentarzy wojskowych w Uzbekistanie. W 2001 roku staraniem Rady Ochrony Pamięci Walk i Męczeństwa kwaterę odnowiono i uporządkowano.',
+  },
+  b15: {
+    title: 'Narpaj: polskie miejsce pochówku',
+    description:
+      'Polski cmentarz w Narpaju powstał na terenie dawnego cmentarza prawosławno-muzułmańskiego. Pochowano tu około pięćdziesięciu polskich obywateli, głównie żołnierzy zmarłych od lutego do maja 1942 roku. <br><br> W 2010 roku staraniem Rady Ochrony Pamięci Walk i Męczeństwa pomnik na cmentarzu odnowiono i uporządkowano.',
+  },
+  b16: {
+    title: 'Margilan: polskie miejsce pochówku',
+    description:
+      'Od drugiej połowy stycznia 1942 roku w Margilanie formowała się 9. Dywizja Piechoty Armii Polskiej w ZSRR. W czasie jej pobytu w mieście zmarli żołnierze i ochotniczki — łącznie 50 osób: 43 żołnierzy i siedem ochotniczek; daty zgonów przypadają na okres od lutego do czerwca 1942 roku. <br><br> Polskie groby znajdują się na miejskim cmentarzu Chodża Egiz, w odrębnym kwadracie po prawej stronie. W 2010 roku przy wsparciu Rady Ochrony Pamięci Walk i Męczeństwa teren cmentarza odnowiono.',
+  },
+  b17: {
+    title: 'Taszłak: polskie miejsce pochówku',
+    description:
+      'Cmentarz w Taszłaku powstał na miejscu szpitala wojskowego, który działał tu w 1942 roku. W czasie pobytu polskich jednostek w mieście zmarły 24 osoby — 23 żołnierzy i jeden junak; daty zgonów przypadają głównie na okres od marca do lipca. <br><br> Po wojnie cmentarz zniszczono, a na jego miejscu urządzono bazę transportową. W 2010 roku staraniem Rady Ochrony Pamięci Walk i Męczeństwa cmentarz odnowiono i uporządkowano.',
+  },
 };

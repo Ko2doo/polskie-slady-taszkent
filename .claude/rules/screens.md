@@ -138,4 +138,7 @@ A new screen: add its component to `src/Routes.js`, give it this same `$effect` 
 - `components/Article.svelte` (the historical-place/custom-marker article popup) is also
   rendered from `App.svelte`, driven by the module-singleton `articlePopupState`
   (`lib/state/article.svelte.js`), opened from either `Handbook` or the map popup — one
-  popup instance, whichever screen triggered it.
+  popup instance, whichever screen triggered it. A burial (`category: 'burials'`, `onMap: false`
+  in `articlesMeta`) has no "show on map" button; it shows its coordinates (`lat, lon`, every digit of the data) instead, a tap copies
+  them (`capacitor/services/clipboard.js`, an info toast). `isOnMap()` from `data/articles.js` is the one test
+  of "on the map" — the map screen's builder input and the routing test both use it.

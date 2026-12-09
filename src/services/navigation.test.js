@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { articlesMeta } from '@/data/articles';
+import { articlesMeta, isOnMap } from '@/data/articles';
 import NavigationEngine from '@/services/navigation';
 
 // Fixture graphs are laid out in meters around a point in Tashkent and converted to degrees,
@@ -417,10 +417,15 @@ describe('the shipped navigation graph', () => {
     expect(oneWay.length / graph.edges.length).toBeLessThan(0.001);
   });
 
-  it('connects every historical place with every other one, both ways', () => {
+  // The graph covers Tashkent only: the articles kept off the map (burials in other towns) have no routing
+  it('connects every historical place in Tashkent with every other one, both ways', () => {
+    const placesInTashkent = articlesMeta.filter(isOnMap);
+    expect(placesInTashkent.length).toBeGreaterThan(1);
+    expect(placesInTashkent.length).toBeLessThan(articlesMeta.length);
+
     const unreachable = [];
-    for (const from of articlesMeta) {
-      for (const to of articlesMeta) {
+    for (const from of placesInTashkent) {
+      for (const to of placesInTashkent) {
         if (from === to) continue;
         const [fromLat, fromLon] = from.coords;
         const [toLat, toLon] = to.coords;

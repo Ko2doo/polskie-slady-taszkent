@@ -134,7 +134,8 @@ src/
   (`setStorage`/`getStorage`); location permission through
   `services/locationPermission.js`; the app going to the background through
   `services/appLifecycle.js` (`onAppBackground`); handing a file to another app through
-  `services/share.js` (`shareFile`, the system share sheet) — reuse those, don't call the
+  `services/share.js` (`shareFile`, the system share sheet), the clipboard through
+  `services/clipboard.js` (`copyText`) — reuse those, don't call the
   plugin again.
 - `components/` — grouped by feature area once there's more than one related component; a
   folder that stops reading as one concern gets subdirectories ("When a folder grows" below).
@@ -143,7 +144,11 @@ src/
   historical and custom points — is the example); a group of such shared components gets a
   folder named after what they are (`Toasts/`, `Preferences/`). `ErrorHandlerToast.svelte` /
   `ExitToast.svelte` render the `errorToast` / `toastController` stores respectively.
-- `data/` — static content only, no logic. Article ids look like `l01`..`l13`, `photos`
+- `data/` — static content only, plus the one predicate `isOnMap()` in `articles.js`. Article ids
+  look like `l01`..`l13` (places and heroes, on the map) and `b01`..`b17` (Polish burials in
+  Uzbekistan, category `burials`, `onMap: false`: handbook only, no map marker, the article
+  shows its coordinates for copying). A burial's `coords` are copied from its source page
+  digit for digit and never rounded or reformatted: they are sensitive data. `photos`
   paths are relative to `public/`. `about.js` feeds Technical Info, not About (see
   `.claude/rules/screens.md`). `mapArea.js` is the area the offline map covers
   (`MAP_BOUNDS`) — the one definition the map screen and GPS tracking both read.
@@ -252,8 +257,10 @@ Path-scoped (`.claude/rules/`, loaded when a file of the area is opened):
 - `.claude/rules/custom-markers-subsystem.md` — the user-markers feature: file format, storage,
   photos, the editor dialog, the slider/viewer.
 - `.claude/rules/svelte-rules.md`, `.claude/rules/i18n.md`, `.claude/rules/dependencies.md`,
-  `.claude/rules/testing-details.md`, `.claude/rules/maintaining-this-harness.md` — runes and
-  stores, translations, adding a package, test helpers and mocking, keeping the harness current.
+  `.claude/rules/testing-details.md`, `.claude/rules/release-messages.md`,
+  `.claude/rules/maintaining-this-harness.md` — runes and stores, translations, adding a
+  package, test helpers, mocking and the bug log, release/tag messages, keeping the harness
+  current.
 
 ## Error handling
 

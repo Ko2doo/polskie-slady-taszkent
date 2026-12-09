@@ -117,7 +117,7 @@ const map = initializeMap({ container, style });
 ```js
 const builder = createMapPointsBuilder({
   map,
-  data: articlesMeta,
+  data: articlesMeta.filter(isOnMap), // статьи с `onMap: false` (захоронения) на карту не попадают
   i18n,
   popupTrigger: (id) => articlePopupState.open(id),
   isPopupEnabled,

@@ -1,4 +1,4 @@
-import { articlesMeta } from '@/data/articles';
+import { articlesMeta, isOnMap } from '@/data/articles';
 import { articlePopupState } from '@/lib/state/article.svelte.js';
 import { customPointsState } from '@/lib/state/customPointsState.svelte.js';
 import { ERROR_CODES } from '@/lib/errors/errorCodes';
@@ -79,7 +79,7 @@ export function createMapSession({ i18n, isPopupEnabled, getTargetCoords, onMapC
       styleVersion: INITIAL_STYLE_VERSION,
     };
 
-    builder = createMapPointsBuilder({ ...builderOptions, data: articlesMeta });
+    builder = createMapPointsBuilder({ ...builderOptions, data: articlesMeta.filter(isOnMap) });
     customPointsBuilder = createCustomPointsBuilder(builderOptions);
   }
 

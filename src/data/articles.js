@@ -1,7 +1,9 @@
 /**
  * Meta from articles (id, coords, category and etc.)
  *
- * [latitude, longitude] coordinates style
+ * [latitude, longitude] coordinates style.
+ * `onMap: false` keeps an article that has coordinates off the map (the burials outside Tashkent):
+ * it is only in the handbook, and its coordinates are shown in the article for copying.
  */
 
 export const articlesMeta = [
@@ -83,4 +85,132 @@ export const articlesMeta = [
     coords: [41.305767279165686, 69.29594175328087],
     category: 'places',
   },
+  {
+    id: 'b01',
+    photos: [''],
+    coords: [41.121301360675986, 69.0612474703782],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b02',
+    photos: [''],
+    coords: [40.97418466456624, 68.84090419318376],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b03',
+    photos: [''],
+    coords: [40.96437348317967, 68.84647293248744],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b04',
+    photos: [''],
+    coords: [38.81666664441201, 65.64995708411526],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b05',
+    photos: [''],
+    coords: [39.03656538491398, 66.57843658144093],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b06',
+    photos: [''],
+    coords: [38.189289596288845, 66.44199508149124],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b07',
+    photos: [''],
+    coords: [38.60158261050672, 66.28217035556024],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b08',
+    photos: [''],
+    coords: [38.81577909866934, 65.77418505956932],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b09',
+    photos: [''],
+    coords: [39.115046098806516, 66.86297919065413],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b10',
+    photos: [''],
+    coords: [39.0669798277721, 66.8348150212767],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b11',
+    photos: [''],
+    coords: [38.97750436945025, 66.68616466622845],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b12',
+    photos: [''],
+    coords: [40.12926846265176, 65.36599936873885],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b13',
+    photos: [''],
+    coords: [40.074319373986675, 65.3859001766038],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b14',
+    photos: [''],
+    coords: [40.28644553321974, 65.13502612292329],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b15',
+    photos: [''],
+    coords: [40.07565474051284, 65.42340826017754],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b16',
+    photos: [''],
+    coords: [40.462649016376055, 71.72241930782124],
+    category: 'burials',
+    onMap: false,
+  },
+  {
+    id: 'b17',
+    photos: [''],
+    coords: [40.47714133004898, 71.76352770784098],
+    category: 'burials',
+    onMap: false,
+  },
 ];
+
+/**
+ * Whether an article is shown on the map: it has coordinates and is not marked `onMap: false`.
+ * @param {{ coords?: number[], onMap?: boolean }} meta - an entry of `articlesMeta`
+ * @returns {boolean} true when the article gets a marker and a "show on map" button
+ */
+export function isOnMap(meta) {
+  return Boolean(meta.coords) && meta.onMap !== false;
+}

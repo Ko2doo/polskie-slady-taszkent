@@ -34,6 +34,12 @@ export default {
     },
     { id: 'appPhotos', title: 'Zdjęcia', description: 'Daniel Sditanow, Google Maps, Internet' },
     {
+      id: 'appSources',
+      title: 'Źródła',
+      description:
+        'Opisy miejsc pochówku w Jangijulu i Olmazorze powstały na podstawie serwisu „Cmentarze w Uzbekistanie” (cmentarzewuzbekistanie.org.pl), realizowanego z udziałem Muzeum II Wojny Światowej w Gdańsku, Muzeum Pamięci Sybiru w Białymstoku i Ambasady RP w Taszkencie.',
+    },
+    {
       id: 'appTesters',
       title: 'Testerzy',
       description:
@@ -67,6 +73,7 @@ export default {
         'Dane mapy © autorzy OpenStreetMap',
         'Renderowanie mapy realizowane przy użyciu MapLibre GL',
         'Kafelki offline wygenerowane przy użyciu Protomaps i PMTiles',
+        'Opisy miejsc pochówku: cmentarzewuzbekistanie.org.pl',
         'Ten projekt jest oprogramowaniem open source i jest udostępniany na licencji MIT.',
       ],
     },

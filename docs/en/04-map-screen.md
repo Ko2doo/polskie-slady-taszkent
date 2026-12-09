@@ -118,7 +118,7 @@ Assembles the builders from `services/` with the screen's configs:
 ```js
 const builder = createMapPointsBuilder({
   map,
-  data: articlesMeta,
+  data: articlesMeta.filter(isOnMap), // articles with `onMap: false` (burials) stay off the map
   i18n,
   popupTrigger: (id) => articlePopupState.open(id),
   isPopupEnabled,
