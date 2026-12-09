@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.3.0-rc.2 — 2026-12-09
+
+### 🆕 Updates
+- Trim the harness, add release-message rules, JSDoc examples for the builders
+- Add Polish burials of Uzbekistan to the handbook (not on the map), copy coordinates through the Clipboard plugin
+- Rebuild map style on language change, update dependencies, stop Gradle daemon after build:all
+
+### 🐛 Fixes
+- Rebuild map style on language change, update dependencies, stop Gradle daemon after build:all
+
 ## v1.3.0-rc.1 — 2026-12-09
 
 ### 🆕 Updates
