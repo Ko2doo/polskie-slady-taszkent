@@ -17,8 +17,8 @@ const COMMENT_LINE = /^\s*(\/\/|\/\*|\*)/;
 
 /**
  * Finds the native error-code literals in a piece of source code, skipping comment lines.
- * @param {string} source
- * @returns {{ line: number, literal: string }[]}
+ * @param {string} source - Source code of one file
+ * @returns {{ line: number, literal: string }[]} Every literal found, with its line number
  */
 function findCodeLiterals(source) {
   return source.split('\n').flatMap((text, index) => {

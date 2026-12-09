@@ -114,7 +114,7 @@ export class CustomPointsBuilder {
 
   /**
    * Create a new builder instance
-   * @returns {CustomPointsBuilder}
+   * @returns {CustomPointsBuilder} The new builder
    */
   static create() {
     return new CustomPointsBuilder();
@@ -123,7 +123,7 @@ export class CustomPointsBuilder {
   /**
    * Set the MapLibre map instance
    * @param {maplibreGL.Map} map - Initialized MapLibre map
-   * @returns {CustomPointsBuilder}
+   * @returns {CustomPointsBuilder} This builder, for chaining
    */
   withMap(map) {
     this._config.currentMap = map;
@@ -133,7 +133,7 @@ export class CustomPointsBuilder {
   /**
    * Set the style version (for theme changes)
    * @param {number} version - Current style version
-   * @returns {CustomPointsBuilder}
+   * @returns {CustomPointsBuilder} This builder, for chaining
    */
   withStyleVersion(version) {
     this._config.styleVersion = version;
@@ -144,7 +144,7 @@ export class CustomPointsBuilder {
    * Set the i18n translation functions
    * @param {Object} i18n - Object with translation functions
    * @param {Function} i18n.popupLink - Function to get popup link text
-   * @returns {CustomPointsBuilder}
+   * @returns {CustomPointsBuilder} This builder, for chaining
    */
   withI18n(i18n) {
     if (i18n && typeof i18n === 'object') {
@@ -156,7 +156,7 @@ export class CustomPointsBuilder {
   /**
    * Set the popup function for Popup state
    * @param {Function} popupTrigger - Function called with point ID on "Read more" click
-   * @returns {CustomPointsBuilder}
+   * @returns {CustomPointsBuilder} This builder, for chaining
    */
   withPopup(popupTrigger) {
     if (typeof popupTrigger === 'function') {
@@ -169,7 +169,7 @@ export class CustomPointsBuilder {
    * Set the function that decides whether a marker click should open a popup
    * (for example, popups must be disabled while the map editor mode is active)
    * @param {Function} isPopupEnabled - Function returning true if the popup may be shown
-   * @returns {CustomPointsBuilder}
+   * @returns {CustomPointsBuilder} This builder, for chaining
    */
   withPopupGuard(isPopupEnabled) {
     if (typeof isPopupEnabled === 'function') {
@@ -185,7 +185,7 @@ export class CustomPointsBuilder {
    * @param {string} [config.defaultIconName] - Icon used when a point has no (or unknown) iconName
    * @param {Array} [config.icons] - Array of { name, url } objects
    * @param {Array} [config.mapLayer] - Array of MapLibre layer definitions (icons, labels)
-   * @returns {CustomPointsBuilder}
+   * @returns {CustomPointsBuilder} This builder, for chaining
    */
   withMarkers(config) {
     if (config && typeof config === 'object') {
@@ -196,7 +196,7 @@ export class CustomPointsBuilder {
 
   /**
    * Finalize and validate configuration
-   * @returns {CustomPointsBuilder}
+   * @returns {CustomPointsBuilder} This builder, once its configuration is validated
    * @throws {Error} If required configuration is missing
    */
   build() {
@@ -574,7 +574,7 @@ export class CustomPointsBuilder {
    * Build the id under which the icon is registered on the map
    * @private
    * @param {string} iconName - Icon name
-   * @returns {string}
+   * @returns {string} The image id
    */
   _getImageId(iconName) {
     return `${iconName}-custom-point`;
@@ -584,7 +584,7 @@ export class CustomPointsBuilder {
    * Return iconName if it is registered, otherwise the default icon name
    * @private
    * @param {string} iconName - Requested icon name
-   * @returns {string}
+   * @returns {string} The requested icon name, or the default one
    */
   _resolveIconName(iconName) {
     const icons = this._config.markers.icons;

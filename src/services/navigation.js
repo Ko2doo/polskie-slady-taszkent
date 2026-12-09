@@ -152,6 +152,10 @@ class NavigationEngine {
    * Find nearest graph node to given coordinates.
    * Searches 3×3 cell window first; expands to 5×5 if nothing found
    * (handles edge cases where point sits on cell boundary with no nearby nodes).
+   *
+   * @param {number} lon - Longitude
+   * @param {number} lat - Latitude
+   * @returns {{ nodeId: string|null, distance: number }} The nearest node (null when none is near) and its distance
    */
   findNearestNode(lon, lat) {
     const cellX = Math.floor(lon / GRID_CELL_SIZE);
@@ -194,6 +198,10 @@ class NavigationEngine {
   /**
    * A* pathfinding with min-heap open set for O(log n) node selection.
    * Includes iteration limit and straight-line distance guard.
+   *
+   * @param {string} startNodeId - Id of the start node
+   * @param {string} endNodeId - Id of the end node
+   * @returns {Object} `success: true` with the route, or `success: false` with a `message`
    */
   findPath(startNodeId, endNodeId) {
     const start = performance.now();

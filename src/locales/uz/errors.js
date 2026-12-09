@@ -29,6 +29,7 @@ export default {
   customPointsPhotoLimit: 'Ko‘pi bilan {{max}} ta surat qo‘shish mumkin.',
   customPointsPhotoDenied: 'Kamera yoki galereyaga ruxsat yo‘q. Qurilma sozlamalarida ruxsat bering.',
   customPointsPhotoFailed: 'Suratni qo‘shib bo‘lmadi. Qayta urinib ko‘ring.',
+  customPointsPhotoUnreadable: 'Suratni ochib bo‘lmadi.',
   customPointsDeleteFailed: 'Belgini o‘chirib bo‘lmadi. Qayta urinib ko‘ring.',
   customPointsExportFailed: 'Belgilar faylini tayyorlab bo‘lmadi. Qayta urinib ko‘ring.',
   customPointsImportNotPoints: 'Bu Polskie Ślady belgilar fayli emas.',

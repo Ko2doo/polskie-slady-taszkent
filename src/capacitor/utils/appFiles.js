@@ -182,7 +182,7 @@ export async function removeDirectory(path, directory = Directory.Data) {
  * never goes through the JS bridge (no base64, no memory spikes). The target folder must exist.
  * @param {string} from - Uri of the source file
  * @param {string} to - Target path inside the Data directory
- * @returns {Promise<boolean>}
+ * @returns {Promise<boolean>} true if the file was copied, false if the native copy failed
  */
 export async function copyFileToData(from, to) {
   try {
@@ -236,7 +236,7 @@ let dataDirectoryUri = null;
 
 /**
  * Uri of the Data directory without a trailing slash. Asked once: after that a file uri is plain string work.
- * @returns {Promise<string>}
+ * @returns {Promise<string>} The Data directory uri
  */
 export function getDataDirectoryUri() {
   if (!dataDirectoryUri) {

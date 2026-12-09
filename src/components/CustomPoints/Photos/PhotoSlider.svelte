@@ -12,7 +12,7 @@
   import PhotoThumb from "./PhotoThumb.svelte";
   import PhotoViewer from "./PhotoViewer.svelte";
   import { createToggleOverlay } from "@/lib/state/createToggleOverlay";
-  import { swiperInstance } from "@/utils/swiperAction";
+  import { swiperInstance } from "./swiperAction";
 
   let { i18n, photos, source = "custom", alt = "", class: className = "" } = $props();
 
@@ -33,7 +33,7 @@
 
 {#if photos.length === 1}
   <button type="button" class="block w-full" onclick={() => openViewer(0)}>
-    <PhotoThumb path={photos[0]} {source} {alt} class={className} />
+    <PhotoThumb {i18n} path={photos[0]} {source} {alt} class={className} />
   </button>
 {:else if photos.length > 1}
   <div class="flex flex-col">
@@ -56,7 +56,7 @@
         {#each photos as path, index (path)}
           <div class="swiper-slide">
             <button type="button" class="block size-full" onclick={() => openViewer(index)}>
-              <PhotoThumb {path} {source} {alt} class="size-full rounded-2xl object-cover" />
+              <PhotoThumb {i18n} {path} {source} {alt} class="size-full rounded-2xl object-cover" />
             </button>
           </div>
         {/each}

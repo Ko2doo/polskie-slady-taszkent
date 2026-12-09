@@ -124,7 +124,7 @@ async function saveOnWeb(path, source, resize) {
 
 /**
  * Save a photo of a point into the app data directory
- * @param {Object} options
+ * @param {Object} options - What to save and where it comes from
  * @param {string} options.pointId - Id of the point (it may be an id of a point that is not saved yet)
  * @param {{ uri?: string, webPath?: string }} options.source - A photo as the Camera plugin returns it:
  *   `uri` is used on a device, `webPath` on the web (and as the fallback on a device)
@@ -132,7 +132,7 @@ async function saveOnWeb(path, source, resize) {
  * @param {{ maxSide: number, quality: number }} [options.resize] - Web only: resize and compress to a JPEG
  *   (on a device the Camera plugin has already done it)
  * @returns {Promise<string>} - Relative path of the saved photo
- * @throws if the photo could not be saved
+ * @throws {Error} if the photo could not be saved
  */
 export async function savePhoto({ pointId, source, extension = 'jpg', resize }) {
   if (!isId(pointId)) throw new Error('Invalid point id');
@@ -173,8 +173,9 @@ export async function releasePhotoUrl(path) {
     const url = await entry.promise;
 
     if (url) URL.revokeObjectURL(url);
-  } catch {
+  } catch (error) {
     // The file could not be read, so there is no url to release
+    IS_DEBUG && customPointsPhotosLogger.warn(`No url to release for ${path}:`, error);
   }
 }
 
@@ -224,7 +225,9 @@ export async function pruneUnreferenced(pointId, keepPaths) {
 
   try {
     entries = await listDirectory(folderOf(pointId));
-  } catch {
+  } catch (error) {
+    // Nothing is deleted when the folder can not be listed: the photos stay until the next startup check
+    IS_DEBUG && customPointsPhotosLogger.warn(`Could not list the photos of point ${pointId}, nothing pruned:`, error);
     return 0;
   }
 
@@ -248,7 +251,7 @@ export async function pruneUnreferenced(pointId, keepPaths) {
  * @param {Array<{ id: string, photos: Array<string> }>} points - All points
  * @returns {Promise<{ removedOrphans: number, pointsWithoutFolder: Array<string> }>} - Ids of the points that have
  *   photo paths but no folder: their paths can be dropped
- * @throws if the folder could not be listed (nothing is deleted then)
+ * @throws {Error} if the folder could not be listed (nothing is deleted then)
  */
 export async function reconcilePhotos(points) {
   const entries = await listDirectory(PHOTOS_DIR);
@@ -280,7 +283,7 @@ export async function reconcilePhotos(points) {
  *   - on the web (development): a Blob url, the same one for the same photo until it is released
  * @param {string} path - Photo path
  * @returns {Promise<string|null>} - Url, null if the path is not a photo path or the file does not exist
- * @throws if the file exists, but could not be read (web only)
+ * @throws {Error} if the file exists, but could not be read (web only)
  */
 export async function getPhotoUrl(path) {
   if (!pointIdOfPath(path)) return null;

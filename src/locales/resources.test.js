@@ -12,8 +12,8 @@ const IGNORED_TAGS = new Set(['br']);
 
 /**
  * Flattens a nested translation object into `path → value` pairs (arrays index like objects).
- * @param {object} node
- * @param {string} [prefix]
+ * @param {object} node - Translation object (or a part of it)
+ * @param {string} [prefix] - Path of `node` so far, used by the recursion
  * @returns {Map<string, unknown>} only leaves (non-object values) are included
  */
 function flatten(node, prefix = '') {
@@ -41,8 +41,8 @@ function markupOf(text) {
 
 /**
  * Lists every difference between one language's namespace and the reference one.
- * @param {Map<string, unknown>} reference
- * @param {Map<string, unknown>} translation
+ * @param {Map<string, unknown>} reference - Flattened namespace of the reference language (ru)
+ * @param {Map<string, unknown>} translation - Flattened namespace of the language under check
  * @returns {string[]} human-readable problems, empty when the two are in step
  */
 function compareNamespace(reference, translation) {

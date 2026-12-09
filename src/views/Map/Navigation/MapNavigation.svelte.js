@@ -50,6 +50,8 @@ export function createNavigationController({ map, builder, i18n }) {
 
   /**
    * Create a navigation marker element
+   * @param {string} type - Marker kind, a key of `MARKER_CONFIG.navigation` ('start' or 'end')
+   * @returns {HTMLElement} The marker element
    * @private
    */
   function createMarkerElement(type) {
@@ -65,6 +67,10 @@ export function createNavigationController({ map, builder, i18n }) {
 
   /**
    * Add marker to map
+   * @param {number} lon - Longitude
+   * @param {number} lat - Latitude
+   * @param {string} type - Marker kind ('start' or 'end')
+   * @returns {maplibreGL.Marker} The marker, already on the map
    * @private
    */
   function addMarker(lon, lat, type) {
@@ -74,6 +80,8 @@ export function createNavigationController({ map, builder, i18n }) {
 
   /**
    * Remove marker from map
+   * @param {maplibreGL.Marker|null} marker - Marker to remove
+   * @returns {null|maplibreGL.Marker} null after removing, the given value when there was nothing to remove
    * @private
    */
   function removeMarker(marker) {
@@ -86,6 +94,8 @@ export function createNavigationController({ map, builder, i18n }) {
 
   /**
    * Set start point and marker
+   * @param {number} lon - Longitude
+   * @param {number} lat - Latitude
    * @private
    */
   function setStartPoint(lon, lat) {
@@ -96,6 +106,8 @@ export function createNavigationController({ map, builder, i18n }) {
 
   /**
    * Set end point and marker
+   * @param {number} lon - Longitude
+   * @param {number} lat - Latitude
    * @private
    */
   function setEndPoint(lon, lat) {
@@ -204,6 +216,7 @@ export function createNavigationController({ map, builder, i18n }) {
 
   /**
    * Display calculated route on map
+   * @param {Object} result - Successful route result
    * @private
    */
   function displayRoute(result) {
@@ -223,6 +236,7 @@ export function createNavigationController({ map, builder, i18n }) {
 
   /**
    * Handle route calculation error
+   * @param {Object} result - Failed route result
    * @private
    */
   function handleRouteError(result) {
@@ -251,6 +265,8 @@ export function createNavigationController({ map, builder, i18n }) {
 
   /**
    * Handle map click in navigation mode
+   *
+   * @param {Object} e - MapLibre click event
    */
   function handleMapClick(e) {
     if (!navigationMode || !navigationReady) return;

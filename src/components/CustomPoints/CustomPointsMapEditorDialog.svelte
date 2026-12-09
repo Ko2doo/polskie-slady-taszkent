@@ -280,7 +280,7 @@
                         aria-label={$i18n.t("ui:map:mapEditor:photosSetCover")}
                         onclick={() => photoSession.setCover(path)}
                       >
-                        <PhotoThumb {path} class="size-full object-cover" />
+                        <PhotoThumb {i18n} {path} class="size-full object-cover" />
                       </button>
 
                       {#if index === 0}

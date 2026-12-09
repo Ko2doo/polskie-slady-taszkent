@@ -227,7 +227,7 @@ export function createGPSTracker({ onPositionUpdate = null, onError = null } = {
   /**
    * Check if GPS permissions are granted
    * Uses locationPermissions service
-   * @returns {Promise<boolean>}
+   * @returns {Promise<boolean>} true when location permission is granted, false otherwise (also when the check fails)
    */
   async function checkPermissions() {
     try {

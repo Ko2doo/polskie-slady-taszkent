@@ -148,7 +148,7 @@ export function createMapSession({ i18n, isPopupEnabled, getTargetCoords, onMapC
 
   function attachWhenLoaded(tracker) {
     map.on('load', () => {
-      setupMapHandlers({ map, builder, customPointsBuilder, navigation, targetCoords: getTargetCoords() });
+      setupMapHandlers({ map, builder, customPointsBuilder, targetCoords: getTargetCoords() });
       map.on('click', onMapClick);
       tracker.markSourcesAdded();
     });

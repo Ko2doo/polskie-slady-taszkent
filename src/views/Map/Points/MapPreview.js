@@ -31,7 +31,7 @@ export async function resolvePreview(point) {
  *   resolve: (point: { id: string, photos?: Array<string> }) => Promise<string>,
  *   release: (pointId: string) => void,
  *   releaseAll: () => void,
- * }}
+ * }} Per-point cover urls: resolve, release one, release all
  * @example
  * const previews = createPreviewTracker();
  * const url = await previews.resolve(point); // after an edit: takes the new cover, gives back the old one

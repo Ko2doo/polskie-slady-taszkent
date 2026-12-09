@@ -23,8 +23,12 @@ export default defineConfig({
       usePolling: true,
     },
   },
+  dev: {
+    sourcemap: {
+      css: true,
+    },
+  },
   css: {
-    devSourcemap: true,
     scss: {
       api: 'modern-compiler',
     },

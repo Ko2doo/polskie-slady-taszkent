@@ -14,7 +14,7 @@
   import PhotoThumb from "./PhotoThumb.svelte";
   import Close from "@/lib/icons/Close.svelte";
   import { portal } from "@/utils/portal";
-  import { swiperInstance } from "@/utils/swiperAction";
+  import { swiperInstance } from "./swiperAction";
 
   let { i18n, photos, source = "custom", alt = "", initialIndex = 0, opened = false, onClose } = $props();
 
@@ -54,7 +54,7 @@
         {#each photos as path (path)}
           <div class="swiper-slide flex items-center justify-center">
             <div class="swiper-zoom-container">
-              <PhotoThumb {path} {source} {alt} class="max-h-full max-w-full object-contain" />
+              <PhotoThumb {i18n} {path} {source} {alt} class="max-h-full max-w-full object-contain" />
             </div>
           </div>
         {/each}

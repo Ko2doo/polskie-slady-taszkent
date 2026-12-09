@@ -37,7 +37,9 @@
       "Bash(git -C * rebase *)",
       "Bash(git tag *)",
       "Bash(git -C * tag *)",
+      "Bash(npm run release)",
       "Bash(npm run release *)",
+      "Bash(node scripts/release.mjs)",
       "Bash(node scripts/release.mjs *)",
       "Bash(python appstore/*)",
       "Bash(python3 appstore/*)",
@@ -55,6 +57,17 @@
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Edit|Write|NotebookEdit",

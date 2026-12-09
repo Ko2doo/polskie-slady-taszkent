@@ -29,6 +29,7 @@ export default {
   customPointsPhotoLimit: 'You can add no more than {{max}} photos.',
   customPointsPhotoDenied: 'No access to the camera or the gallery. Please allow it in the device settings.',
   customPointsPhotoFailed: 'Could not add the photo. Please try again.',
+  customPointsPhotoUnreadable: 'Could not open the photo.',
   customPointsDeleteFailed: 'Could not delete the marker. Please try again.',
   customPointsExportFailed: 'Could not prepare the markers file. Please try again.',
   customPointsImportNotPoints: 'This is not a Polskie Ślady markers file.',

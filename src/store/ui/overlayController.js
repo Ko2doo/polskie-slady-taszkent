@@ -22,6 +22,9 @@ export const overlayState = writable({
 export const overlayController = {
   /**
    * Register overlay with a close function.
+   *
+   * @param {Function} closeFn - Closes the overlay
+   * @returns {symbol} The overlay id, for unregister()
    */
   register(closeFn) {
     const id = Symbol('overlay');
@@ -35,6 +38,8 @@ export const overlayController = {
 
   /**
    * Remove overlay from stack.
+   *
+   * @param {symbol} id - The id register() returned
    */
   unregister(id) {
     overlayState.update((state) => ({

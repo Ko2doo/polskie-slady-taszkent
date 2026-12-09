@@ -30,7 +30,7 @@ async function initTheme() {
 /**
  * Name and version shown in the app: the installed app's on a device (one bridge call), the
  * build's on the web — and the build's as a fallback if the device can't tell.
- * @returns {Promise<{ name: string, version: string }>}
+ * @returns {Promise<{ name: string, version: string }>} The name and the version to show
  */
 async function resolveAppInfo() {
   const buildInfo = { name: __APP_NAME__ ?? 'dev', version: __APP_VERSION__ ?? 'dev' };

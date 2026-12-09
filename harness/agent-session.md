@@ -1,17 +1,29 @@
-# Working with the agent: session context budget
+# Working with the agent: session start and context budget
 
 Applies to every kind of task (features, tests, refactoring, harness edits), not just testing.
 
+## Session start: the task log
+
+A `SessionStart` hook (`.claude/hooks/session-start.mjs`) hands `dev_logs/dev_logs.md` — what's
+still open — to the agent before the first prompt. Say in a line or two what is open, then work.
+What's done is in `dev_logs/complite_logs.md` (reference only). The log is written only by
+`/savelogs` and `/updatelogs`; format and rules: `.claude/rules/dev-logs.md`.
+
 ## The context limit is a hook
 
-`.claude/hooks/context.mjs` reads the real context size from the session transcript. Past
-600k tokens it asks for a handover note (step in progress, files touched, what was verified,
-what's next) and refuses new prompts until the human starts a fresh session (`--force` in a
-prompt overrides it). When the handover is requested, bring the working tree to a coherent
-state first — code and its tests green, or the step's own edits cleanly reverted from a saved
-copy — and don't start anything new. The harness and `BUGS.md` must already be up to date: a
-fresh session starts from those, not from this conversation. Details:
-`.claude/rules/maintaining-this-harness.md` → "Hooks".
+`.claude/hooks/context.mjs` reads the real context size from the session transcript and acts in
+three tiers, each reminder once per session:
+
+- **200k** — a heads-up: tell the human it's worth running `/savelogs` soon.
+- **400k** — run `/savelogs` now, before anything else this turn, and tell the human you did.
+- **600k** — the handover: the Stop hook asks once to run `/savelogs` (what's done, what's left
+  goes into `dev_logs/`), and new prompts are refused until the human starts a fresh session
+  (`--force` in a prompt overrides it).
+
+When the handover is requested, bring the working tree to a coherent state first — code and its
+tests green, or the step's own edits cleanly reverted from a saved copy — and don't start
+anything new. `dev_logs/` and `BUGS.md` must already be up to date: a fresh session starts from
+those, not from this conversation. Details: `.claude/rules/maintaining-this-harness.md` → "Hooks".
 
 ## Keeping the context lean: tool output
 

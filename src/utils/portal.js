@@ -13,7 +13,7 @@
 
 /**
  * @param {HTMLElement} node - Element to move
- * @returns {{ destroy: Function }}
+ * @returns {{ destroy: Function }} Svelte action result with a destroy() cleanup
  */
 export function portal(node) {
   document.body.appendChild(node);

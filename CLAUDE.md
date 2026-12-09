@@ -57,8 +57,13 @@ The harness lives in two places:
    past ~400 lines gets split. See `.claude/rules/maintaining-this-harness.md`. An
    out-of-date harness file is a bug in the change that altered the code it describes, not a
    separate follow-up task.
-8. **Mind the session's context budget.** A hook enforces the limit (600k tokens); keep tool
-   output small. See `harness/agent-session.md`.
+8. **Mind the session's context budget.** Hooks warn at 200k and 400k tokens and enforce the
+   limit at 600k; keep tool output small. See `harness/agent-session.md`.
+9. **Start every session from the task log.** `dev_logs/dev_logs.md` (open tasks) arrives via
+   the `SessionStart` hook — read it yourself if it didn't — and tell the human what's still
+   open. Log every new multi-step task there before the first edit; progress is logged only
+   through the `/savelogs` and `/updatelogs` procedures, never ad hoc. See
+   `.claude/rules/dev-logs.md`.
 
 ## Quick orientation
 

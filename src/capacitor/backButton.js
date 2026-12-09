@@ -74,9 +74,9 @@ let backHandlerAttached = false;
  *     -> treat back as "go home" and navigate to '/'.
  * - If stack length is 1 and current === '/':
  *     -> use a time-based double-back behavior:
- *          * first press  -> show exit Toast (toastController.showExitToast())
+ *          - first press  -> show exit Toast (toastController.showExitToast())
  *                           and start an "exit window" timer (EXIT_WINDOW_MS)
- *          * second press -> if within the exit window -> App.minimizeApp()
+ *          - second press -> if within the exit window -> App.minimizeApp()
  *                         -> if outside the window     -> treat as first press again
  */
 export function initBackButtonHandler() {

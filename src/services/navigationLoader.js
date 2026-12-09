@@ -27,6 +27,12 @@ export const MAX_CACHE_SIZE = 50;
  * The key keeps the direction: A→B and B→A are separate entries. The graph has one-way edges
  * and the engine routes along them, so B→A is not always A→B reversed — and a reused A→B line
  * would also start at the wrong end (anything reading the line's order would break).
+ *
+ * @param {number} fromLon - Start longitude
+ * @param {number} fromLat - Start latitude
+ * @param {number} toLon - End longitude
+ * @param {number} toLat - End latitude
+ * @returns {string} The cache key
  */
 function getCacheKey(fromLon, fromLat, toLon, toLat) {
   const from = `${fromLon.toFixed(5)},${fromLat.toFixed(5)}`;
@@ -38,6 +44,8 @@ function getCacheKey(fromLon, fromLat, toLon, toLat) {
  * Touch a key to mark it as recently used (LRU promotion).
  * Map iteration order reflects insertion order in JS —
  * re-inserting moves the key to the end (most recent).
+ *
+ * @param {string} key - Cache key of the route
  */
 function touchKey(key) {
   const value = routeCache.get(key);
@@ -47,6 +55,12 @@ function touchKey(key) {
 
 /**
  * Find a cached route for exactly this direction
+ *
+ * @param {number} fromLon - Start longitude
+ * @param {number} fromLat - Start latitude
+ * @param {number} toLon - End longitude
+ * @param {number} toLat - End latitude
+ * @returns {Object|null} The cached route result, null when there is none
  */
 export function findCachedRoute(fromLon, fromLat, toLon, toLat) {
   const key = getCacheKey(fromLon, fromLat, toLon, toLat);
@@ -63,6 +77,12 @@ export function findCachedRoute(fromLon, fromLat, toLon, toLat) {
 
 /**
  * Cache a route with LRU eviction
+ *
+ * @param {number} fromLon - Start longitude
+ * @param {number} fromLat - Start latitude
+ * @param {number} toLon - End longitude
+ * @param {number} toLat - End latitude
+ * @param {Object} route - Route result to cache
  */
 export function cacheRoute(fromLon, fromLat, toLon, toLat, route) {
   const key = getCacheKey(fromLon, fromLat, toLon, toLat);
@@ -86,6 +106,9 @@ export function cacheRoute(fromLon, fromLat, toLon, toLat, route) {
 
 /**
  * Initialize navigation engine
+ *
+ * @returns {Promise<NavigationEngine>} The ready engine
+ * @throws {Error} If the navigation graph could not be loaded
  */
 export async function initNavigation() {
   // Already initialized
@@ -134,6 +157,9 @@ export async function initNavigation() {
 
 /**
  * Get navigation engine instance (throws if not initialized)
+ *
+ * @returns {NavigationEngine} The engine
+ * @throws {Error} If initNavigation() has not finished
  */
 export function getNavigationEngine() {
   if (!navigationEngine) {
@@ -144,6 +170,12 @@ export function getNavigationEngine() {
 
 /**
  * Find route with LRU caching (per direction — see getCacheKey).
+ *
+ * @param {number} fromLon - Start longitude
+ * @param {number} fromLat - Start latitude
+ * @param {number} toLon - End longitude
+ * @param {number} toLat - End latitude
+ * @returns {Object} The engine's result (`success`, then the route or a message); a successful one is cached
  */
 export function findRoute(fromLon, fromLat, toLon, toLat) {
   const cached = findCachedRoute(fromLon, fromLat, toLon, toLat);

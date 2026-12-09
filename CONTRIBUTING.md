@@ -198,7 +198,9 @@ Then `git pull` on `features`.
 ### 4. Native builds
 
 Build from the tag: `git checkout v1.3.0`, then `npm run build:all` (Android); the iOS
-maintainer builds the same tag in Xcode. Go back with `git checkout features`.
+maintainer builds the same tag in Xcode (`npm ci`, `npm run build`, `npx cap sync ios`, open
+`ios/App/App.xcodeproj`). Capacitor 9 needs Xcode 27+ (iOS 16.0 target) and Android Studio
+2026.1.4+ (Android API 37). Go back with `git checkout features`.
 
 ### If something goes wrong
 

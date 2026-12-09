@@ -26,7 +26,11 @@ const hasDOM = typeof window !== 'undefined' && typeof document !== 'undefined';
 
 let instance = null;
 
-/** Get the single theme manager instance. */
+/**
+ * Get the single theme manager instance.
+ *
+ * @returns {Object} The theme manager
+ */
 export function getThemeManager() {
   if (!instance) instance = createThemeManager();
   return instance;
@@ -50,7 +54,11 @@ function createThemeManager() {
     subs.forEach((fn) => fn(snapshot));
   };
 
-  /** Apply theme to DOM + update internal state. */
+  /**
+   * Apply theme to DOM + update internal state.
+   *
+   * @param {boolean} nextIsDark - Dark theme on or off
+   */
   const apply = (nextIsDark) => {
     isDark = !!nextIsDark;
 
@@ -61,7 +69,11 @@ function createThemeManager() {
     notify();
   };
 
-  /** Read persisted theme; returns boolean (dark) or null if auto. */
+  /**
+   * Read persisted theme; returns boolean (dark) or null if auto.
+   *
+   * @returns {Promise<boolean|null>} true for dark, false for light, null for auto
+   */
   const readStoredTheme = async () => {
     const v = await getStorage(THEME_KEY);
     if (v === 'dark') return true;
@@ -104,19 +116,32 @@ function createThemeManager() {
     /** Start manager (call once from App root). */
     init,
 
-    /** Subscribe to state changes (returns unsubscribe). */
+    /**
+     * Subscribe to state changes (returns unsubscribe).
+     *
+     * @param {Function} fn - Called with `{ followSystem, isDark }` now and on every change
+     * @returns {Function} Unsubscribe
+     */
     subscribe(fn) {
       subs.add(fn);
       fn({ followSystem, isDark }); // push current state immediately
       return () => subs.delete(fn);
     },
 
-    /** Read current state synchronously. */
+    /**
+     * Read current state synchronously.
+     *
+     * @returns {{ followSystem: boolean, isDark: boolean }} The current state
+     */
     getState() {
       return { followSystem, isDark };
     },
 
-    /** Enable/disable auto mode (Follow system). */
+    /**
+     * Enable/disable auto mode (Follow system).
+     *
+     * @param {boolean} value - true to follow the system theme
+     */
     async setFollowSystem(value) {
       followSystem = !!value;
 
@@ -133,7 +158,11 @@ function createThemeManager() {
       notify(); // state already applied; just inform subscribers
     },
 
-    /** Set manual theme (works only when followSystem === false). */
+    /**
+     * Set manual theme (works only when followSystem === false).
+     *
+     * @param {boolean} value - true for the dark theme
+     */
     async setDark(value) {
       if (followSystem) return; // manual-only safeguard
 

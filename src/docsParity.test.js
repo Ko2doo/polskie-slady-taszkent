@@ -42,8 +42,8 @@ function withoutComments(code, language) {
 /**
  * What a docs page and its translation must share: the heading levels in order, the tagged code
  * examples without their comments, and how many untagged blocks (diagrams) there are.
- * @param {string} markdown
- * @returns {{ headings: number[], examples: Array<{ language: string, code: string }>, diagrams: number }}
+ * @param {string} markdown - Markdown text of one docs page
+ * @returns {{ headings: number[], examples: Array<{ language: string, code: string }>, diagrams: number }} The structure to compare between a page and its translation
  */
 function structureOf(markdown) {
   const examples = [];

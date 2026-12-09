@@ -47,8 +47,8 @@ function isGitIgnored(path) {
 /**
  * Whether a path named in the docs exists: as written from the repo root, as a suffix of a real
  * path (`services/navigation.js`, `customPointsStorage.js`), as a package file, or as a generated one.
- * @param {string} path
- * @returns {boolean}
+ * @param {string} path - A path as written in the docs
+ * @returns {boolean} true when the path exists in any of those forms
  */
 function isPresent(path) {
   const inWorkingTree = trackedFiles.some(
@@ -59,8 +59,8 @@ function isPresent(path) {
 
 /**
  * The path-like inline-code spans of a markdown document, fenced blocks left out.
- * @param {string} markdown
- * @returns {string[]}
+ * @param {string} markdown - Markdown text of a docs file
+ * @returns {string[]} The paths the document mentions
  */
 function findMentionedPaths(markdown) {
   const prose = markdown.replace(FENCED_BLOCK, '');
@@ -78,7 +78,7 @@ const IMPORT_LINE = /^@(\S+)$/gm;
 /**
  * The `paths:` globs of a `.claude/rules/` file's frontmatter (a YAML list of quoted strings,
  * the only shape the harness uses).
- * @param {string} markdown
+ * @param {string} markdown - Markdown text of a rule file
  * @returns {string[]} empty when there is no frontmatter or no `paths:` list
  */
 function readRulePaths(markdown) {

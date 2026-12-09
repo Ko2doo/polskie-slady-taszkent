@@ -60,7 +60,7 @@ file is *how*.
   replaced with call recorders via `vi.stubGlobal` / `vi.spyOn(HTMLCanvasElement.prototype,
   ...)` — see `utils/imageResize.test.js`. A third-party module that needs real layout
   (Swiper, MapLibre) is replaced with `vi.mock(...)` recording its constructor calls — see
-  `utils/swiperAction.test.js`.
+  `components/CustomPoints/Photos/swiperAction.test.js`.
 - Components that read `$i18n` need an `i18n` prop with the store contract; a minimal stub
   is `{ subscribe: (fn) => { fn({ t: (k) => k }); return () => {}; } }` (returns the key, so
   assertions can check which key is rendered).

@@ -16,7 +16,7 @@ import Swiper from 'swiper';
 /**
  * @param {HTMLElement} node - Element to turn into a Swiper container
  * @param {Object} params - Swiper constructor options (modules, pagination, zoom, etc.)
- * @returns {{ destroy: Function }}
+ * @returns {{ destroy: Function }} Svelte action result with a destroy() cleanup
  */
 export function swiperInstance(node, params) {
   const instance = new Swiper(node, params);

@@ -25,6 +25,8 @@ const photoSessionLogger = createLogger('PhotoSession');
  *   photoSession.commit();                            // the point was saved with photoSession.photos
  *   photoSession.discard();                           // the form was cancelled
  *   photoSession.end();                               // the point was deleted: nothing is left to clean up
+ *
+ * @returns {Object} The session: `pointId`, `photos` and the methods from Usage
  */
 export function createPhotoSession() {
   let pointId = $state(null);
@@ -74,7 +76,7 @@ export function createPhotoSession() {
   }
 
   /**
-   * @param {Object} options
+   * @param {Object} options - What the session starts with
    * @param {string} options.pointId - Id of the point (for a new point: an id created in advance)
    * @param {Array<string>} options.photos - Photos the point already has
    * @param {boolean} options.isNew - The point is not saved yet

@@ -36,7 +36,7 @@ export function createId() {
 /**
  * Strict check: ids are used in file paths and HTML attributes, so nothing but a UUID is accepted
  * @param {*} value - Value to check
- * @returns {boolean}
+ * @returns {boolean} true for a UUID v4 string, false for anything else
  */
 export function isId(value) {
   return typeof value === 'string' && UUID_V4_RE.test(value);

@@ -7,6 +7,9 @@
  *   const component = mount(PhotoThumb, { target, props });
  *   props.path = 'photos/a/2.jpg';
  *   flushSync();
+ *
+ * @param {Object} initial - The initial props
+ * @returns {Object} The reactive props: assign to a field to change it
  */
 export function reactiveProps(initial) {
   const props = $state(initial);
