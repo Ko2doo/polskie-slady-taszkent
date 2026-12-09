@@ -183,12 +183,12 @@ describe('start', () => {
     expect(cleanupMap).toHaveBeenCalledWith(expect.objectContaining({ protocol: deps.protocol }));
   });
 
-  it('starts the theme controller from the theme the style was built with', async () => {
+  it('starts the theme controller from the theme and language the style was built with', async () => {
     await createSession().start(container);
 
-    // So a theme change during the load is applied
+    // So a theme or language change during the load is applied
     expect(deps.theme.options.map).toBe(deps.map);
-    expect(deps.theme.init).toHaveBeenCalledWith('dark');
+    expect(deps.theme.init).toHaveBeenCalledWith('dark', 'pl');
   });
 
   it('on the map "load": overlays with the target read at that moment, then the click handler', async () => {

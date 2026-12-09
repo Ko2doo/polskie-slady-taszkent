@@ -112,17 +112,17 @@ export function createMapSession({ i18n, isPopupEnabled, getTargetCoords, onMapC
     savedPoints.forEach((point) => showPreview(point));
   }
 
-  // `initialTheme` is the theme the style was built with: the controller applies a theme that
-  // changed while the map loaded
-  function createControllers(initialTheme) {
+  // `initialTheme` and `initialLanguage` are what the style was built with: the controller applies
+  // a theme or a language that changed while the map loaded
+  function createControllers(initialTheme, initialLanguage) {
     navigation = createNavigationController({ map, builder, i18n });
     gpsNavigation = createGPSNavigationController({ map, builder, i18n });
 
     theme = createThemeController({ map, i18n, onStyleRestored: restoreAfterStyleChange });
-    theme.init(initialTheme);
+    theme.init(initialTheme, initialLanguage);
   }
 
-  // A theme switch replaced the style, and with it every source, layer and image added below:
+  // A theme or language switch replaced the style, and with it every source, layer and image added below:
   // put it all back in the order it was first added. Whatever start() adds to the map is restored
   // here too, or it disappears on the first theme switch
   function restoreAfterStyleChange(styleVersion) {
@@ -161,11 +161,12 @@ export function createMapSession({ i18n, isPopupEnabled, getTargetCoords, onMapC
       // The tiles and the style don't depend on each other: load them side by side. The tiles are
       // kept as soon as they're in, so a failed style or a dispose meanwhile still releases them
       const initialTheme = getCurrentMapTheme();
+      const initialLanguage = i18n.language;
       const tiles = initializePMTiles(i18n).then((loaded) => {
         protocol = loaded;
         if (isDisposed) release();
       });
-      const [, style] = await Promise.all([tiles, buildMapStyle(initialTheme, i18n.language)]);
+      const [, style] = await Promise.all([tiles, buildMapStyle(initialTheme, initialLanguage)]);
       checkpoint();
 
       map = initializeMap({ container, style });
@@ -173,7 +174,7 @@ export function createMapSession({ i18n, isPopupEnabled, getTargetCoords, onMapC
 
       createBuilders();
       await restoreSavedPoints();
-      createControllers(initialTheme);
+      createControllers(initialTheme, initialLanguage);
       attachWhenLoaded(tracker);
 
       IS_DEBUG && sessionLogger.log('Started');

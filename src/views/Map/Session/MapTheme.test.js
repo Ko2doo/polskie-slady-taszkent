@@ -41,9 +41,26 @@ function createMap() {
 
 let map;
 let onStyleRestored;
+let i18n;
+
+// An i18next stand-in: `changeLanguage` is the user picking another language
+function createI18n() {
+  const listeners = new Set();
+  return {
+    language: 'pl',
+    t: (key) => key,
+    listeners,
+    on: vi.fn((event, handler) => event === 'languageChanged' && listeners.add(handler)),
+    off: vi.fn((event, handler) => event === 'languageChanged' && listeners.delete(handler)),
+    changeLanguage(language) {
+      this.language = language;
+      listeners.forEach((listener) => listener(language));
+    },
+  };
+}
 
 function createController() {
-  return createThemeController({ map, i18n: { language: 'pl', t: (k) => k }, onStyleRestored });
+  return createThemeController({ map, i18n, onStyleRestored });
 }
 
 // Let the async style build finish
@@ -56,6 +73,7 @@ beforeEach(() => {
   errorToast.error.mockClear();
 
   map = createMap();
+  i18n = createI18n();
   onStyleRestored = vi.fn();
 });
 
@@ -89,6 +107,73 @@ describe('init with the theme the style was built with', () => {
     await settle();
 
     expect(map.setStyle).not.toHaveBeenCalled();
+  });
+});
+
+// The map loads under the onboarding, where the language is picked: a language change rebuilds the
+// style (its labels carry the language) and the owner puts the map content back, like after a theme switch
+describe('a language change', () => {
+  it('rebuilds the style in the new language, keeping the theme', async () => {
+    theme.isDark = true;
+    createController().init();
+
+    i18n.changeLanguage('en');
+    await settle();
+
+    expect(buildBaseMapStyle).toHaveBeenLastCalledWith(expect.objectContaining({ theme: 'dark', lang: 'en' }));
+    expect(map.setStyle).toHaveBeenCalledTimes(1);
+  });
+
+  it('once the style is loaded, tells the owner to restore the map content', async () => {
+    const controller = createController();
+    controller.init();
+
+    i18n.changeLanguage('en');
+    await settle();
+    map.fireIdle();
+
+    expect(onStyleRestored).toHaveBeenCalledWith(controller.styleVersion);
+  });
+
+  it('the same language again does nothing', async () => {
+    createController().init();
+
+    i18n.changeLanguage('pl');
+    await settle();
+
+    expect(map.setStyle).not.toHaveBeenCalled();
+  });
+
+  it('a language chosen while the map loaded is applied at init', async () => {
+    i18n.language = 'en';
+
+    createController().init('light', 'pl');
+    await settle();
+
+    expect(buildBaseMapStyle).toHaveBeenLastCalledWith(expect.objectContaining({ lang: 'en' }));
+    expect(map.setStyle).toHaveBeenCalledTimes(1);
+  });
+
+  it('a theme and a language that both changed meanwhile rebuild the style once', async () => {
+    theme.isDark = true;
+    i18n.language = 'en';
+
+    createController().init('light', 'pl');
+    await settle();
+
+    expect(map.setStyle).toHaveBeenCalledTimes(1);
+    expect(buildBaseMapStyle).toHaveBeenLastCalledWith(expect.objectContaining({ theme: 'dark', lang: 'en' }));
+  });
+
+  it('a theme switch afterwards builds in the new language', async () => {
+    createController().init();
+    i18n.changeLanguage('en');
+    await settle();
+
+    switchTo(true);
+    await settle();
+
+    expect(buildBaseMapStyle).toHaveBeenLastCalledWith(expect.objectContaining({ theme: 'dark', lang: 'en' }));
   });
 });
 
@@ -232,5 +317,17 @@ describe('dispose', () => {
 
     expect(map.setStyle).not.toHaveBeenCalled();
     expect(theme.listeners.size).toBe(0);
+  });
+
+  it('stops following the language', async () => {
+    const controller = createController();
+    controller.init();
+
+    controller.dispose();
+    i18n.changeLanguage('en');
+    await settle();
+
+    expect(map.setStyle).not.toHaveBeenCalled();
+    expect(i18n.listeners.size).toBe(0);
   });
 });

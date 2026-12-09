@@ -4,6 +4,7 @@
  * Manages map theme (light/dark) switching:
  * - Subscribes to global theme manager
  * - Rebuilds map style when theme changes
+ * - Rebuilds it when the app language changes too: the style carries the labels' language
  * - Tells its owner when the new style is loaded, so the app's own map content can be put back
  */
 
@@ -50,7 +51,8 @@ export async function buildMapStyle(theme, lang) {
 }
 
 /**
- * Follows the app's light/dark theme and switches the map style with it.
+ * Follows the app's light/dark theme and language and switches the map style with them: the style
+ * holds the theme's colors and the labels in the app language, so a change of either replaces it.
  *
  * `map.setStyle()` drops every source, layer and image the app added on top of the base style.
  * Putting them back is not this controller's job — it doesn't know what's on the map: once the
@@ -60,25 +62,29 @@ export async function buildMapStyle(theme, lang) {
  *
  * @param {Object} params - what the controller works with
  * @param {Object} params.map - the MapLibre map
- * @param {Object} params.i18n - the i18next instance, for the style's label language and errors
+ * @param {Object} params.i18n - the i18next instance, for the style's label language (and its
+ *   `languageChanged` event) and errors
  * @param {(styleVersion: number) => void} params.onStyleRestored - the new style is loaded; put
  *   the app's own map content back, tagged with this version
  * @returns {{ readonly currentTheme: 'light'|'dark', readonly styleVersion: number,
- *   init: (builtWith?: 'light'|'dark') => 'light'|'dark', applyTheme: (theme: 'light'|'dark') => Promise<void>,
+ *   init: (builtWith?: 'light'|'dark', builtLanguage?: string) => 'light'|'dark', applyTheme: (theme: 'light'|'dark') => Promise<void>,
  *   dispose: () => void }} the controller; `currentTheme` and `styleVersion` are reactive
  * @example
  * const theme = createThemeController({ map, i18n, onStyleRestored: (version) => restoreOverlays(version) });
- * theme.init(initialTheme); // the theme the first style was built with
+ * theme.init(initialTheme, initialLanguage); // what the first style was built with
  */
 export function createThemeController({ map, i18n, onStyleRestored }) {
   const themeManager = getThemeManager();
 
   let uiThemeStyle = $state('light');
   let styleVersion = $state(INITIAL_STYLE_VERSION);
+  // The language the map's current style was built with
+  let styleLanguage = i18n.language;
   let unsubscribeTheme = null;
 
   /**
-   * Apply theme to map
+   * Replace the map style with one built for the theme and the current app language. Also what a
+   * language change calls, with the theme the map already has.
    *
    * @param {string} theme - 'light' or 'dark'
    */
@@ -90,6 +96,7 @@ export function createThemeController({ map, i18n, onStyleRestored }) {
 
     try {
       uiThemeStyle = theme;
+      styleLanguage = i18n.language;
 
       // Increment style version for tracking
       styleVersion += 1;
@@ -127,15 +134,25 @@ export function createThemeController({ map, i18n, onStyleRestored }) {
     }
   }
 
+  // The style's labels are in another language than the app's now: rebuild it with the same theme
+  function onLanguageChanged() {
+    if (i18n.language === styleLanguage) return;
+
+    applyTheme(uiThemeStyle);
+  }
+
   /**
-   * Start following the app theme.
+   * Start following the app theme and language.
    * @param {'light'|'dark'} [builtWith] - the theme the map's current style was built with. The
    *   app theme may have changed since (the style is built before the map loads); the subscription
    *   reports the current theme right away, so a difference is applied at once
+   * @param {string} [builtLanguage] - the language the style was built with; a language chosen
+   *   since (the map loads under the onboarding, where the language is picked) is applied at once
    * @returns {'light'|'dark'} the theme the map has now, or is switching to
    */
-  function init(builtWith = getCurrentMapTheme()) {
+  function init(builtWith = getCurrentMapTheme(), builtLanguage = i18n.language) {
     uiThemeStyle = builtWith;
+    styleLanguage = builtLanguage;
 
     // Subscribe to theme changes; called right away with the current theme
     unsubscribeTheme = themeManager.subscribe(({ isDark }) => {
@@ -146,15 +163,21 @@ export function createThemeController({ map, i18n, onStyleRestored }) {
       applyTheme(nextTheme);
     });
 
+    i18n.on('languageChanged', onLanguageChanged);
+    // A theme switch above has already rebuilt the style in the current language
+    onLanguageChanged();
+
     IS_DEBUG && mapThemeLogger.log('Initialized with theme:', uiThemeStyle);
 
     return uiThemeStyle;
   }
 
   /**
-   * Cleanup theme subscriptions
+   * Cleanup theme and language subscriptions
    */
   function dispose() {
+    i18n.off('languageChanged', onLanguageChanged);
+
     if (unsubscribeTheme) {
       unsubscribeTheme();
       unsubscribeTheme = null;

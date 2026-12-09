@@ -71,3 +71,18 @@
 - [x] Тест на лог в `pruneUnreferenced` добавлен, тест `swiperAction` перенесён вместе с файлом в `components/CustomPoints/Photos/`; на логи в `PhotoThumb`, `releasePhotoUrl` и `imageResize` отдельных тестов нет
 - [x] Тесты на тост в `PhotoThumb` (`errors:customPointsPhotoUnreadable`): показан при ошибке, не показан для отсутствующего фото и после размонтирования
 - [x] Полный прогон: `npm test`, `lint`, `format:check`, `build`
+
+## [x] 2026-12-09 19:00 — Язык карты не менялся при выборе в онбординге
+
+Карта монтируется под `OnboardingWizard` и читала `i18n.language` один раз. Теперь `createThemeController` слушает `languageChanged` и пересобирает стиль с текущей темой (`onStyleRestored` восстанавливает содержимое), `init(builtWith, builtLanguage)` применяет язык, выбранный за время загрузки карты. Тесты в `MapTheme.test.js` и `MapSession.test.js`, мутационная проверка пройдена, доки ru/en и `screens.md` обновлены; владелец подтвердил работу на устройстве.
+
+### Этапы
+- [x] Согласовать фикс с владельцем
+- [x] `MapTheme.svelte.js`: подписка на `languageChanged`, переиспользование `applyTheme`, отписка в `dispose()` (в сессии отписка не нужна)
+- [x] `MapSession.svelte.js`: передача языка первого стиля в `theme.init`
+- [x] Тесты, `npm test`, lint, build
+- [x] Проверка попапа при смене языка не требуется: попап в онбординге закрыт, из Настроек карта пересоздаётся
+
+## [x] 2026-12-09 19:00 — Обновление зависимостей (ncu 2026-12-09)
+
+По релизам на GitHub просмотрены и обновлены: `@capacitor/*` 9.1.1, maplibre-gl 6.21.0, svelte 5.60.2, vite 8.4.2, i18next 27.2.11, fake-indexeddb 6.2.9, eslint-config-prettier 10.2.0, eslint-plugin-jsdoc 65.7.5. Ломающих изменений нет; `npm test` (1266), lint, format:check и build зелёные, `npx cap sync` выполнен.

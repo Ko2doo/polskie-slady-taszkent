@@ -56,8 +56,9 @@ A new screen: add its component to `src/Routes.js`, give it this same `$effect` 
       file, nowhere else. The tiles load while the style is built; saved points go on the map
       at once and their covers follow (`showPreview()`, also used by the editor after a save).
     - `MapLifecycle.svelte.js`, `MapTheme.svelte.js` — the steps the session uses: map
-      instance, tiles protocol and their cleanup; light/dark style switching
-      (`services/mapStyle.js`). `getCurrentMapTheme()`/`buildMapStyle()` build the first style
+      instance, tiles protocol and their cleanup; light/dark and language style switching
+      (`services/mapStyle.js`; the labels' language is part of the style, so a `languageChanged`
+      rebuilds it like a theme switch does). `getCurrentMapTheme()`/`buildMapStyle()` build the first style
       before any controller exists; the theme controller is created once, with the map. It
       knows nothing about what's on the map: once a new style has loaded it calls
       `onStyleRestored(version)`, and the session's `restoreAfterStyleChange()` puts every

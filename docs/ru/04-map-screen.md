@@ -92,8 +92,10 @@ onMount(() => {
 - `getCurrentMapTheme()` возвращает `'light'` или `'dark'` по `themeManager`.
 - `buildMapStyle(theme, lang)` собирает стиль MapLibre (`services/mapStyle.js`).
 - `createThemeController({ map, i18n, onStyleRestored })` подписывается на `themeManager`
-  и при смене темы вызывает `map.setStyle()`. Язык подписей берётся из `i18n` при сборке
-  стиля. После загрузки нового стиля контроллер вызывает `onStyleRestored(version)`. Что лежит
+  и на событие `languageChanged` у `i18n` и при смене темы или языка вызывает `map.setStyle()`:
+  язык подписей зашит в стиль. `init(builtWith, builtLanguage)` сразу применяет тему и язык,
+  которые поменялись, пока карта грузилась (карта монтируется под онбордингом, где язык
+  выбирают). После загрузки нового стиля контроллер вызывает `onStyleRestored(version)`. Что лежит
   на карте, он не знает: восстановлением занимается сессия.
 
 ```js

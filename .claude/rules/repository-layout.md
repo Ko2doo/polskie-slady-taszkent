@@ -105,6 +105,8 @@ end of this file. `🚫` marks what the agent never runs or edits without an exp
   - `build:sync:android`, `build:copy:android` — `npx cap sync|copy android` (copies `dist/`
     into the native project).
   - `build:debugApp:android` / `build:releaseApp:android` / `build:all` — Gradle builds.
+    `build:all` ends with `gradle:daemon:stop` (`./gradlew --stop`): Gradle's daemon would
+    otherwise stay in memory (~2 GB) for hours after the build.
   - `release` — `scripts/release.mjs`. **The agent never runs this** (see
     `harness/git-workflow.md`).
   - `test` / `test:watch` / `test:coverage` — Vitest, see `harness/testing.md`.
