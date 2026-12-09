@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.3.0-rc.1 — 2026-12-09
+
+### 🆕 Updates
+- Log swallowed errors, tell the user about unreadable photos, move swiperAction
+- Update dependencies, clean up JSDoc warnings and Android build warnings
+- Clarify iOS maintainer steps, log Cordova folders cleanup
+- Migrate to Capacitor 9 (Android, iOS), enable R8 in release builds
+- Add task log (dev_logs) and context tiers to the harness, fix hook edge cases
+
+### 🐛 Fixes
+- Log swallowed errors, tell the user about unreadable photos, move swiperAction
+- Add task log (dev_logs) and context tiers to the harness, fix hook edge cases
+
 ## v1.2.0 — 2026-11-01
 
 ### 🆕 Updates
