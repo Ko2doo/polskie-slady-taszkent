@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3.0-rc.3 — 2026-12-10
+
+### 🆕 Updates
+- Move the app shell to src/app and extract AppShell
+- syncronized with npx cap sync android
+
+### 📝 Other Changes
+- Build(deps): Bump glob
+
 ## v1.3.0-rc.2 — 2026-12-09
 
 ### 🆕 Updates
