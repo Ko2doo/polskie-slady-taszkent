@@ -28,17 +28,22 @@ index.html → src/main.js → App.svelte → router → screen
 
 A failure in any step doesn't stop the startup: the default value is used.
 
-`App.svelte` is the app shell:
+`App.svelte` runs the start-up and chooses what to show:
 
-- Konsta `App`/`Page`/`Navbar`/`Panel`, the bottom tab bar, the router outlet.
-- `AppSplash.svelte` is shown until `onMount` finishes, i.e. until `APP_READY`.
+- `AppSplash.svelte` is shown until `onMount` finishes, i.e. until `APP_READY`; then `AppShell.svelte`.
 - In `onMount`, in order: `initFirstLaunch()`, `initBackButtonHandler()`,
   `initCustomPointsPersistence()`.
+- Shows marker storage problems (`customPointsState.takeNotices()`) as toasts.
+- Holds `i18n` and passes it to the splash and the shell as a prop.
+
+`AppShell.svelte` is everything the ready app renders:
+
+- Konsta `App`/`Page`/`Navbar`/`Panel`, the bottom tab bar, the router outlet.
 - Global overlays: the first-launch wizard (`views/OnboardingWizard/`) and the article popup
   (`components/Article.svelte`).
-- Shows marker storage problems (`customPointsState.takeNotices()`) as toasts.
+- Provides the content's scroll position to the screens (the `appScroll` context).
 
-Routes: `src/Routes.js`, library `@mateothegreat/svelte5-router`. More in [Screens](03-screens.md).
+Routes: `src/app/Routes.js`, library `@mateothegreat/svelte5-router`. More in [Screens](03-screens.md).
 
 ## `src/` directories
 
@@ -134,6 +139,6 @@ The app targets weak Android phones:
   resize (`utils/imageResize.js`) is used only in the web build.
 - Anything that creates a resource (a Blob url, a listener, a timer, a native listener) is
   released in an `$effect` cleanup or by an explicit `release()`/`dispose()`.
-- Heavy things are loaded lazily. Third-party CSS is imported once, in `src/App.css`.
+- Heavy things are loaded lazily. Third-party CSS is imported once, in `src/app/App.css`.
 - The `.pmtiles` archive is held in memory whole. This is deliberate: Capacitor's local server
   doesn't support Range requests. More in [Map data](10-map-data.md).

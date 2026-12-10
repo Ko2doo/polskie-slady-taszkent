@@ -1,39 +1,25 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import { initBackButtonHandler } from '@/capacitor/backButton';
-import { bottomTabbarState, resetTabbar } from '@/lib/state/bottomTabbarNav.svelte.js';
-import { openPanel, panelState, resetPanel } from '@/lib/state/panel.svelte.js';
-import { resetNavbar } from '@/lib/state/navbar.svelte.js';
 import { initCustomPointsPersistence } from '@/lib/state/customPointsState.svelte';
 import { initFirstLaunch } from '@/store/appStartInitialize';
 import { errorToast } from '@/store/ui/errorToast';
-import { captured } from '@/test/ContextProbe.svelte';
-import App from '@/App.svelte';
+import { i18nStub } from '@/test/i18nStub';
+import App from '@/app/App.svelte';
 
-// The shell's own wiring is under test; every heavy child has its own tests and is a stand-in here
-const { empty } = vi.hoisted(() => ({
+// The start-up wiring is under test; the splash and the shell have their own tests and are stand-ins here
+const { empty, shellMounted } = vi.hoisted(() => ({
   empty: async () => ({ default: (await import('@/test/EmptyComponent.svelte')).default }),
+  shellMounted: vi.fn(),
 }));
-vi.mock('@/AppSplash.svelte', empty);
-vi.mock('@/components/BottomTabbarNav.svelte', empty);
-vi.mock('@/components/Toasts/ErrorHandlerToast.svelte', empty);
-vi.mock('@/components/Toasts/ExitToast.svelte', empty);
-vi.mock('@/components/Article.svelte', empty);
-vi.mock('@/views/OnboardingWizard/OnboardingWizard.svelte', empty);
-// The router stand-in reads the scroll context the shell provides to every screen
-vi.mock('@mateothegreat/svelte5-router', async () => ({
-  Router: (await import('@/test/ContextProbe.svelte')).default,
-}));
-vi.mock('@/Routes', () => ({ routes: [] }));
+vi.mock('@/app/AppSplash.svelte', empty);
+// A component is a function of (anchor, props): this one only records the props it was mounted with
+vi.mock('@/app/AppShell.svelte', () => ({ default: (_anchor, props) => shellMounted(props) }));
 vi.mock('@/capacitor/services/i18n', async () => ({
   i18nStores: { i18n: (await import('@/test/i18nStub')).i18nStub },
 }));
 vi.mock('@/capacitor/backButton', () => ({ initBackButtonHandler: vi.fn() }));
-vi.mock('@/store/appStartInitialize', async () => ({
-  initFirstLaunch: vi.fn(),
-  markFirstLaunchCompleted: vi.fn(),
-  APP_FIRST_LAUNCH_STORAGE_VAL: (await import('svelte/store')).writable(null),
-}));
+vi.mock('@/store/appStartInitialize', () => ({ initFirstLaunch: vi.fn() }));
 vi.mock('@/store/ui/errorToast', () => ({ errorToast: { error: vi.fn(), warn: vi.fn(), info: vi.fn() } }));
 
 // The storage notices are a reactive list, like in the real state
@@ -62,17 +48,16 @@ const settle = async () => {
   for (let i = 0; i < 3; i += 1) await new Promise((resolve) => setTimeout(resolve, 0));
   flushSync();
 };
-const isSplashShown = () => target.querySelector('.app-wrapper') === null;
+const isSplashShown = () => target.querySelector('[data-empty-component]') !== null;
+const isShellShown = () => shellMounted.mock.calls.length > 0;
 
 beforeEach(() => {
   initFirstLaunch.mockReset().mockImplementation(() => new Promise((resolve) => (finishFirstLaunch = resolve)));
   initBackButtonHandler.mockClear();
   initCustomPointsPersistence.mockClear();
+  shellMounted.mockClear();
   Object.values(errorToast).forEach((fn) => fn.mockClear());
   customPointsState.holder.notices.length = 0;
-  resetTabbar();
-  resetPanel();
-  resetNavbar();
   target = document.createElement('div');
   document.body.append(target);
   component = mount(App, { target, props: { appName: 'Polskie Ślady', version: '1.2.0', appLogo: '/logo.png' } });
@@ -88,23 +73,28 @@ describe('start', () => {
   // The first-launch flag decides whether the onboarding shows: nothing else starts before it
   it('shows the splash until the first-launch state is read, then starts the app', async () => {
     expect(isSplashShown()).toBe(true);
+    expect(isShellShown()).toBe(false);
     expect(initBackButtonHandler).not.toHaveBeenCalled();
 
     finishFirstLaunch();
     await settle();
 
     expect(isSplashShown()).toBe(false);
+    expect(isShellShown()).toBe(true);
     expect(initBackButtonHandler).toHaveBeenCalledTimes(1);
     expect(initCustomPointsPersistence).toHaveBeenCalledTimes(1);
   });
 
-  // The splash holds the tab bar hidden (AppSplash.test.js); the shell itself never does, so
-  // nothing is left holding it once the app is ready
-  it('leaves the tabbar visible once ready', async () => {
+  // i18n lives at the top level, here: the shell gets it, and the app's name, version and logo, as props
+  it('hands i18n, the name, the version and the logo to the shell', async () => {
     finishFirstLaunch();
     await settle();
 
-    expect(bottomTabbarState.isVisible).toBe(true);
+    const props = shellMounted.mock.calls[0][0];
+    expect(props.i18n).toBe(i18nStub);
+    expect(props.appName).toBe('Polskie Ślady');
+    expect(props.version).toBe('1.2.0');
+    expect(props.appLogo).toBe('/logo.png');
   });
 });
 
@@ -136,33 +126,5 @@ describe('storage notices', () => {
     flushSync();
 
     expect(errorToast.warn).toHaveBeenCalledTimes(2);
-  });
-});
-
-describe('shell', () => {
-  beforeEach(async () => {
-    finishFirstLaunch();
-    await settle();
-  });
-
-  // Handbook.test.js covers how a screen uses it; here: the shell keeps it in sync
-  it('shares the scroll position of the content with the screens', () => {
-    const wrapper = target.querySelector('.app-wrapper');
-
-    wrapper.scrollTop = 120;
-    wrapper.dispatchEvent(new Event('scroll'));
-    flushSync();
-
-    expect(captured.value.y).toBe(120);
-  });
-
-  it('the side panel close button closes it', () => {
-    openPanel({ title: 'Filters' });
-    flushSync();
-
-    document.body.querySelector('.panel a, [class*="panel"] a').click();
-    flushSync();
-
-    expect(panelState.isOpen).toBe(false);
   });
 });

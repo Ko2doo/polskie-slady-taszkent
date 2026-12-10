@@ -24,7 +24,7 @@ paths:
    `class="..."` into a Konsta component to adjust it.
 3. **A scoped `<style>` block in the component** — only for things utilities express
    badly (complex layouts, animations, splash/onboarding screens). A handful of components
-   do this today (`AppSplash.svelte`, `App.svelte`, `OnboardingWizard.svelte`,
+   do this today (`AppSplash.svelte`, `AppShell.svelte`, `OnboardingWizard.svelte`,
    `Map.svelte`, `NavigationModeSelection.svelte`); keep it the exception.
 
 Don't wrap a Konsta component in a custom one just to restyle it, and don't re-implement a
@@ -34,10 +34,10 @@ props/`class`/`colors` first.
 ## How it's wired
 
 - Tailwind **4** via `@tailwindcss/vite` (`vite.config.js`). Two places hold theme config:
-  - `src/App.css`'s `@theme { ... }` block — the brand tokens (`--color-brand-primary`,
+  - `src/app/App.css`'s `@theme { ... }` block — the brand tokens (`--color-brand-primary`,
     `--color-brand-primary-dark`, `--color-brand-blue`, `--color-brand-green`), which become
     utilities (`bg-brand-primary`, `text-brand-blue`, ...). **New design tokens go here.**
-  - `tailwind.config.js`, loaded via `@config '../tailwind.config.js'` in `App.css` —
+  - `tailwind.config.js`, loaded via `@config '../../tailwind.config.js'` in `App.css` —
     remaps `black`/`white` to `stone-800`/`stone-100` app-wide (so `bg-black/50`,
     `dark:text-white`, and Konsta's own black/white classes all use the soft shades).
     Values there must be literal colors (`colors.stone[800]` from `tailwindcss/colors`), never
@@ -51,7 +51,7 @@ props/`class`/`colors` first.
 - Konsta's theme CSS is imported once in `App.css` (`konsta/svelte/theme.css`), and its
   colors are driven by `--k-color-*` CSS variables set in `:root` / `.dark` there. See
   `konstaui.com/svelte/colors`.
-- `App.svelte` renders `<App safeAreas theme="ios">` — the app uses Konsta's **iOS theme on
+- `AppShell.svelte` renders `<App safeAreas theme="ios">` — the app uses Konsta's **iOS theme on
   both platforms**. Don't introduce Material-theme components or `theme="material"` without
   asking.
 - Third-party CSS (`maplibre-gl`, `swiper`) is imported once in `App.css` — see

@@ -128,3 +128,14 @@
 - [ ] Android: панорамирование к новым городам, память (pmtiles ~29 МБ вместо 21), тосты, попапы точек
 
 Отменено: владельцу не понравился вид карты с новыми тайлами; решено вернуть старый pmtiles (`tashkent_20251124`, 21 МБ), карту и камеру не расширять, а захоронения вне Ташкента вести только в справочнике (новая задача ниже по логу). Остаются сделанными: подпись тостов «за пределами Ташкента», «Источники» в «О приложении» и строка в лицензиях, тексты трёх статей (переименуются в `b01`–`b03`).
+
+## [x] 2026-12-10 22:09 — Рефакторинг оболочки приложения: src/app/ и AppShell
+
+`App.svelte`, `AppSplash.svelte`, `App.css`, `Routes.js` и тесты перенесены из корня `src/` в `src/app/` (в корне остались `main.js` и `main.test.js`). Рендер готового приложения вынесен из `App.svelte` в `AppShell.svelte`, `i18n` передаётся пропсом из `App.svelte`; два `Navbar` оставлены (Svelte не позволяет условные сниппеты в одном `Navbar`), причина описана комментарием в `AppShell.svelte`.
+
+### Этапы
+- [x] Шаг 1: перенос файлов в `src/app/`, правка импортов (`main.js`, `@/app/Routes`), путей в `App.css`, `vi.mock` в тестах
+- [x] Шаг 1: harness (`architecture.md`, `screens.md`, `styling.md`, `dependencies.md`, `repository-layout.md`, `performance.md`) и docs ru/en (02, 03, 09; в 05 менять нечего)
+- [x] Шаг 2: `AppShell.svelte`; в `App.svelte` остались init, эффект уведомлений и переключатель splash/shell
+- [x] Шаг 2: `App.test.js` + новый `AppShell.test.js` (мутации: условие `APP_READY`, `i18n`, `setContext` ловятся), harness и docs, лишняя проза убрана
+- [x] Проверка: `npm test` (1278), `npm run lint`, `npm run format:check`, `npm run build` — чисто

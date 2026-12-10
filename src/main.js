@@ -8,8 +8,8 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import { getThemeManager } from '@/lib/theme/themeManager';
 
 import appLogo from '@/assets/icons/app-icon.png';
-import './App.css';
-import App from './App.svelte';
+import '@/app/App.css';
+import App from '@/app/App.svelte';
 
 import { createLogger, IS_DEBUG } from '@/utils/debugMode';
 

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import { bottomTabbarState, resetTabbar } from '@/lib/state/bottomTabbarNav.svelte.js';
 import { i18nStub } from '@/test/i18nStub';
-import AppSplash from '@/AppSplash.svelte';
+import AppSplash from '@/app/AppSplash.svelte';
 
 const props = { i18n: i18nStub, appName: 'Polskie Ślady', version: '1.2.0', appLogo: '/l.png' };
 
