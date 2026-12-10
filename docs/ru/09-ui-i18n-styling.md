@@ -5,7 +5,7 @@
 1. **Konsta UI** (`konsta/svelte`) — по умолчанию для всего, что в нём есть: `Page`, `Navbar`,
    `Block`, `List`/`ListItem`, `Button`, `Dialog`, `Popup`, `Sheet`, `Actions`, `Panel`, `Toast`,
    `Radio`/`Toggle`, `Tabbar`. На обеих платформах используется тема **iOS**
-   (`<App safeAreas theme="ios">` в `App.svelte`).
+   (`<App safeAreas theme="ios">` в `AppShell.svelte`).
 2. **Tailwind 4** — когда компонента в Konsta нет или нужен нестандартный вид. Также для
    отступов и раскладки вокруг Konsta-компонентов и для их подстройки через `class`.
 3. **`<style>` в компоненте** — только для того, что утилитами выражается плохо: сложная
@@ -26,7 +26,7 @@ Tailwind. Сначала используйте его пропсы, `class` и 
 
 ## Тема и токены
 
-- Цвета бренда — блок `@theme` в `src/App.css`: `--color-brand-primary`, `--color-brand-primary-dark`,
+- Цвета бренда — блок `@theme` в `src/app/App.css`: `--color-brand-primary`, `--color-brand-primary-dark`,
   `--color-brand-blue`, `--color-brand-green`. Из них получаются утилиты `bg-brand-primary`,
   `text-brand-blue`. **Новые токены добавляются сюда.**
 - `tailwind.config.js` переопределяет `black`/`white` на `stone-800`/`stone-100` во всём
@@ -36,7 +36,7 @@ Tailwind. Сначала используйте его пропсы, `class` и 
   `--k-color-text: --theme(--color-black)`. Переменной `--color-black` не существует.
 - Tailwind 4 выдаёт цвета в `oklch` без hex-фолбэка. Минимальные версии: Android System
   WebView / Chrome 111+, iOS Safari 16.4+.
-- CSS сторонних библиотек (`maplibre-gl`, `swiper`) подключается один раз в `src/App.css`.
+- CSS сторонних библиотек (`maplibre-gl`, `swiper`) подключается один раз в `src/app/App.css`.
   Стили того, что MapLibre рисует на карте (попапы, маркеры, атрибуция), лежат в
   `src/assets/styles/maplibre.css`. Типографика — `src/assets/styles/typography.css`.
 

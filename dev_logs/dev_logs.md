@@ -1,4 +1,4 @@
-## [ ] 2026-12-09 19:00 — Миграция на Capacitor 9 (Android и iOS)
+## [ ] 2026-12-10 21:50 — Миграция на Capacitor 9 (Android и iOS)
 
 Переход с Capacitor 8 на 9 по https://capacitorjs.com/docs/updating/9-0. Заодно закрывает два предупреждения Play Console для релиза v1.2.0: «Оптимизация DEX-кода ниже порога» (обфускация 1 %, лечится R8) и устаревшие API edge-to-edge (`setStatusBarColor` и др. из material и ioncameralib в `@capacitor/camera`). Android проверен: debug и release (R8) собираются, release APK работает на устройстве; миграция закоммичена в ветке `migrate_capacitor_8_to_9`. iOS собран не был (нужен Mac с Xcode 27+), `capacitor-native-settings` остаётся на 8.2.0 (версии 9 нет) и на iOS не проверен.
 
@@ -16,7 +16,7 @@
 - [x] Устаревшие генерируемые папки `android/capacitor-cordova-android-plugins/` и `ios/capacitor-cordova-ios-plugins/` удалены владельцем (обе в `.gitignore`, `cap sync` пересоздаст их при появлении Cordova-плагина)
 - [x] Ветка `migrate_capacitor_8_to_9` влита в `features` владельцем
 - [x] PR `features` → `master` merge-коммитом после зелёного CI, тег `v1.3.0-rc.1` поставлен
-- [ ] Релиз в Play: RC `1.3.0-rc.1` загружен и отправлен на проверку, установлен на устройство; финальный релиз после проверки GPS (правка языка карты готова, в рабочем дереве); предупреждения про DEX и edge-to-edge должны исчезнуть, статистика Play обновляется не сразу
+- [x] Релиз в Play: RC `1.3.0-rc.1` загружен, проверен и установлен на устройство; актуальный релиз `1.3.0-rc.2` (versionCode 17) уже новее первого RC, правка языка карты вошла в него; предупреждения про DEX и edge-to-edge должны исчезнуть, статистика Play обновляется не сразу
 - [x] `@capacitor/*` обновлены до 9.1.1 (релизы просмотрены: ломающих изменений нет); `npx cap sync` перевёл `ios/App/CapApp-SPM/Package.swift` на `symlinks/capacitor-ios` (SPM-идентичность из 9.1.1), папка `ios/App/CapApp-SPM/symlinks/` с относительной ссылкой на `node_modules/@capacitor/ios` отслеживается в git
 - [x] iOS, всё что возможно без Xcode: deployment target 16.0, SwiftUI-вход (`App.swift`, `CapacitorView.swift`, `SceneDelegate.swift`, `AppDelegate.swift` как adaptor), `Info.plist` (scene manifest, без `UIMainStoryboardFile` и `CAPACITOR_DEBUG`), удалены `Main.storyboard` и `debug.xcconfig`, `Package.swift` на локальный `capacitor-ios`, `Package.resolved` в `.gitignore`, `npx cap sync ios`
 - [ ] iOS-мейнтейнер (Mac, Xcode 27+): `git pull`, `npm ci`, `npm run build`, `npx cap sync ios`, открыть `ios/App/App.xcodeproj`. Нативная часть (`Package.swift`, Swift-файлы, `Info.plist`, pbxproj) уже сгенерирована и закоммичена; `build` и `sync` нужны только чтобы положить веб-ассеты в `ios/App/App/public` и `capacitor.config.json` (оба в `.gitignore`), а не чтобы чинить нативку; `Package.swift` теперь ссылается на `symlinks/capacitor-ios` (Capacitor 9.1.1), ссылку пересоздаёт `cap sync`
@@ -44,16 +44,7 @@
 - [ ] Остались два чужих предупреждения: `capacitor-native-settings` (неявный lookup свойств родителя, упадёт в Gradle 10 — ждать новую версию плагина, на Capacitor 9 её пока нет) и `Configuration.setVisible` из AGP (Gradle 11, уйдёт с обновлением AGP)
 - [ ] Позже: поднять AGP выше 9.4.1 (Android Studio предлагает) и принять миграцию на Gradle Daemon toolchain отдельным шагом с проверкой `assembleDebug`, `assembleRelease` (R8) и `bundleRelease`. Пины AGP 9.4.1 в `build.gradle` плагинов Capacitor не жёсткий предел (`capacitor-native-settings` с пином 8.13.0 собирается под 9.4.1); отложено, чтобы не смешивать с миграцией на Capacitor 9
 
-## [ ] 2026-12-09 19:00 — Кнопка закрытия в PhotoViewer плохо нажимается на телефоне
-
-Тап по краям кнопки не срабатывал, работало только по иконке. Вероятная причина: верх кнопки попадал в зону статус-бара при edge-to-edge (`z-index` ни при чём: `.swiper` имеет `z-index: 1`, кнопка `z-10`). Владелец правит вёрстку в `PhotoViewer.svelte` (сейчас `top-safe-6`, `size-12`).
-
-### Этапы
-- [x] Диагностика по вёрстке, причина — отступ от статус-бара
-- [ ] Проверить на устройстве, что кнопка нажимается по всей площади
-- [ ] Просмотреть другие оверлеи на жёсткие отступы сверху без `top-safe-*` (edge-to-edge)
-
-## [ ] 2026-12-09 20:48 — Справочник польских захоронений Узбекистана (без карты)
+## [ ] 2026-12-10 21:50 — Справочник польских захоронений Узбекистана (без карты)
 
 В справочнике категория «Захоронения» (`burials`) и все 17 польских захоронений Узбекистана с сайта cmentarzewuzbekistanie.org.pl (`b01`–`b17`), не на карте: `onMap: false`, `isOnMap()` в `data/articles.js`. У такой статьи вместо кнопки «показать на карте» блок координат, тап копирует их через `@capacitor/clipboard` (`capacitor/services/clipboard.js`) и показывает тост. Координаты копируются с сайта побуквенно (десятичная пара в скобках, ничего не округлять и не переформатировать: чувствительные данные), сверены с страницами. Тексты — пересказ без списков имён, источник только в «О приложении», узбекский с русского. Старый pmtiles возвращён, карта не расширялась.
 
@@ -64,8 +55,4 @@
 - [x] Копирование через плагин `@capacitor/clipboard` (обёртка в `src/capacitor/services/`)
 - [x] Все 17 статей в 4 локалях (Ташкентская 3, Кашкадарьинская 8, Навоийская 4, Ферганская 2), координаты сверены с сайтом
 - [x] Harness и docs: `harness/architecture.md`, `.claude/rules/screens.md`, `docs/{ru,en}/03-screens.md`, `04-map-screen.md`
-- [ ] Превью статей (пришлёт владелец)
-- [ ] Вычитка носителями узбекских и польских текстов (польская транслитерация названий, перевод названия Совета охраны памяти борьбы и мученичества)
-- [ ] Устройство: копирование координат на Android; iOS-мейнтейнер: `npx cap sync` и проверка копирования
-- [ ] Точки b04, b06, b07, b09, b10, b11 не подтверждены картой OSM (Нарпай владелец подтвердил): сверить по карте
-- [ ] Захоронения без координат (из книги Голендера) — когда появятся данные
+- [ ] Превью статей (пришлёт владелец) — в процессе, не приоритет, позже

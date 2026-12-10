@@ -130,7 +130,7 @@
         {#if article.showCoords}
           <button
             type="button"
-            class="mt-6 block w-full rounded-xl bg-neutral-100 px-4 py-3 text-center text-lg font-medium text-neutral-800 active:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:active:bg-neutral-700"
+            class="mt-6 block w-full rounded-xl bg-neutral-100 px-4 py-3 text-center text-[0.940rem] font-medium text-neutral-800 active:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:active:bg-neutral-700"
             onclick={copyCoords}
           >
             {coordsText}

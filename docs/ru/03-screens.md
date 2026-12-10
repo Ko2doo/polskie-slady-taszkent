@@ -1,6 +1,6 @@
 # Экраны
 
-## Маршруты (`src/Routes.js`)
+## Маршруты (`src/app/Routes.js`)
 
 | Путь | Компонент | Таббар | Что делает |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | `/about` | `views/About/About.svelte` | нет | О проекте, текст из `about:fullInfo` |
 | `/technical-info` | `views/TechnicalInfo/TechnicalInfo.svelte` | нет | Используемые технологии, данные из `data/about.js` |
 
-Не маршруты, а оверлеи из `App.svelte`:
+Не маршруты, а оверлеи из `AppShell.svelte`:
 
 - `views/OnboardingWizard/OnboardingWizard.svelte` — мастер первого запуска: разрешение
   на геолокацию, язык, тема. Флаг «пройден» хранится в `store/appStartInitialize.js`.
@@ -76,7 +76,7 @@
 ## Как добавить экран
 
 1. Создайте `views/<Name>/<Name>.svelte` по шаблону выше.
-2. Добавьте `{ path: '/<name>', component: <Name> }` в `src/Routes.js`.
+2. Добавьте `{ path: '/<name>', component: <Name> }` в `src/app/Routes.js`.
 3. Если нужен ключ страницы, добавьте `case` в `resolvePageKeyFromRouteResult`.
 4. Добавьте ключи `ui:navbar:<key>:title` во все четыре `locales/*/ui.js`.
 5. Добавьте ссылку туда, откуда экран открывается (`views/More/More.svelte` или таббар

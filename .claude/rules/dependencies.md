@@ -68,4 +68,4 @@ yes.** This applies even to a tiny, obviously-safe-looking package. The flow:
      depend on it.
 5. Once approved, keep the footprint minimal: import only the specific modules/submodules
    needed (Swiper's `swiper/modules` for just `Pagination`/`Zoom`, not the whole kitchen
-   sink), and route its CSS through `src/App.css` per `harness/performance.md`.
+   sink), and route its CSS through `src/app/App.css` per `harness/performance.md`.

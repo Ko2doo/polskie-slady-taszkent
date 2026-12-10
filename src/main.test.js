@@ -4,7 +4,7 @@ import { Capacitor } from '@capacitor/core';
 // main.js boots the app when imported: each test prepares the plugins, then imports a fresh copy
 const deps = vi.hoisted(() => ({ mounts: [] }));
 
-vi.mock('@/App.svelte', async () => ({ default: (await import('@/test/EmptyComponent.svelte')).default }));
+vi.mock('@/app/App.svelte', async () => ({ default: (await import('@/test/EmptyComponent.svelte')).default }));
 vi.mock('svelte', async (importOriginal) => {
   const actual = await importOriginal();
   return {

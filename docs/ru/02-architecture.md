@@ -29,17 +29,22 @@ index.html → src/main.js → App.svelte → маршрутизатор → э�
 
 Сбой любого шага не останавливает запуск: используется значение по умолчанию.
 
-`App.svelte` — оболочка приложения:
+`App.svelte` запускает приложение и выбирает, что показать:
 
-- Konsta `App`/`Page`/`Navbar`/`Panel`, нижний таббар, место для экранов маршрутизатора.
-- `AppSplash.svelte` показывается, пока не завершится `onMount`, то есть до `APP_READY`.
+- `AppSplash.svelte` показывается, пока не завершится `onMount`, то есть до `APP_READY`; затем `AppShell.svelte`.
 - В `onMount` по порядку: `initFirstLaunch()`, `initBackButtonHandler()`,
   `initCustomPointsPersistence()`.
+- Показывает проблемы хранилища меток (`customPointsState.takeNotices()`) тостами.
+- Держит `i18n` и передаёт его заставке и оболочке пропсом.
+
+`AppShell.svelte` — всё, что рисует готовое приложение:
+
+- Konsta `App`/`Page`/`Navbar`/`Panel`, нижний таббар, место для экранов маршрутизатора.
 - Глобальные оверлеи: мастер первого запуска (`views/OnboardingWizard/`) и попап статьи
   (`components/Article.svelte`).
-- Показывает проблемы хранилища меток (`customPointsState.takeNotices()`) тостами.
+- Отдаёт экранам позицию прокрутки содержимого (контекст `appScroll`).
 
-Маршруты: `src/Routes.js`, библиотека `@mateothegreat/svelte5-router`. Подробнее в
+Маршруты: `src/app/Routes.js`, библиотека `@mateothegreat/svelte5-router`. Подробнее в
 [Экраны](03-screens.md).
 
 ## Каталоги `src/`
@@ -137,6 +142,6 @@ debug-лог.
   (`utils/imageResize.js`) используется только в веб-сборке.
 - Всё, что создаёт ресурс (Blob-url, слушатель, таймер, нативный listener), освобождается в
   cleanup `$effect` или явным `release()`/`dispose()`.
-- Тяжёлое грузится лениво. CSS сторонних библиотек подключается один раз в `src/App.css`.
+- Тяжёлое грузится лениво. CSS сторонних библиотек подключается один раз в `src/app/App.css`.
 - Архив `.pmtiles` целиком держится в памяти. Это осознанное решение: локальный сервер
   Capacitor не поддерживает Range-запросы. Подробнее в [Данные карты](10-map-data.md).

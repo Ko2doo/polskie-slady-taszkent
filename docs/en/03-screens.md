@@ -1,6 +1,6 @@
 # Screens
 
-## Routes (`src/Routes.js`)
+## Routes (`src/app/Routes.js`)
 
 | Path | Component | Tab bar | What it does |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | `/about` | `views/About/About.svelte` | no | About the project, text from `about:fullInfo` |
 | `/technical-info` | `views/TechnicalInfo/TechnicalInfo.svelte` | no | Technologies used, data from `data/about.js` |
 
-Not routes but overlays rendered by `App.svelte`:
+Not routes but overlays rendered by `AppShell.svelte`:
 
 - `views/OnboardingWizard/OnboardingWizard.svelte` — the first-launch wizard: location
   permission, language, theme. The "done" flag lives in `store/appStartInitialize.js`. The
@@ -75,7 +75,7 @@ screen is left.
 ## Adding a screen
 
 1. Create `views/<Name>/<Name>.svelte` following the pattern above.
-2. Add `{ path: '/<name>', component: <Name> }` to `src/Routes.js`.
+2. Add `{ path: '/<name>', component: <Name> }` to `src/app/Routes.js`.
 3. If you need a page key, add a `case` to `resolvePageKeyFromRouteResult`.
 4. Add the `ui:navbar:<key>:title` keys to all four `locales/*/ui.js`.
 5. Add a link where the screen is opened from (`views/More/More.svelte` or the tab bar

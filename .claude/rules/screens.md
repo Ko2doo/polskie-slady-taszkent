@@ -1,9 +1,10 @@
 ---
 paths:
   - "src/views/**"
-  - "src/Routes.js"
-  - "src/App.svelte"
-  - "src/AppSplash.svelte"
+  - "src/app/Routes.js"
+  - "src/app/App.svelte"
+  - "src/app/AppShell.svelte"
+  - "src/app/AppSplash.svelte"
   - "src/utils/routerUtils.js"
   - "src/services/navigationHistoryHook.js"
   - "src/lib/state/navbar.svelte.js"
@@ -14,8 +15,8 @@ paths:
 
 ## The shared pattern every screen follows
 
-Every route component (`src/Routes.js`) receives `{ route, i18n }` as props (some also take
-`appName`/`appLogo`/`version`/`appState` from `App.svelte`) and, in an `$effect`, configures
+Every route component (`src/app/Routes.js`) receives `{ route, i18n }` as props (some also take
+`appName`/`appLogo`/`version`/`appState` from `AppShell.svelte`) and, in an `$effect`, configures
 the shared chrome it needs: `withNavbar({...})` (`lib/state/navbar.svelte.js`) and, only if
 the screen has **no** tab bar, `hideTabbar(QUICK_TABBAR_SLIDE)` (`lib/state/bottomTabbarNav.svelte.js`).
 Both return a dispose/release function — **always return it from the `$effect`**, so the
@@ -30,7 +31,7 @@ integrates with the app's own back-button/history stack (`capacitor/backButton.j
 fallback is the screen's parent: `routerBack('/more')` from a screen opened in More — after a
 reload the in-memory history is empty and the fallback is where back goes.
 
-A new screen: add its component to `src/Routes.js`, give it this same `$effect` +
+A new screen: add its component to `src/app/Routes.js`, give it this same `$effect` +
 `withNavbar` (and `hideTabbar` if it has no tab bar) setup, and add a page key to
 `resolvePageKeyFromRouteResult` if it needs one.
 
@@ -129,14 +130,14 @@ A new screen: add its component to `src/Routes.js`, give it this same `$effect` 
 
 ## Not a route: the onboarding wizard and the article popup
 
-- `views/OnboardingWizard/OnboardingWizard.svelte` is shown from `App.svelte` on first
+- `views/OnboardingWizard/OnboardingWizard.svelte` is shown from `AppShell.svelte` on first
   launch (tracked via `store/appStartInitialize.js`), not routed to — it's a `Popup`
   overlay, not a screen. It requests location permission
   (`capacitor/services/locationPermission.js`), lets the user set language/theme, and uses
   a plain `createToggle()` for its own open state (not `createToggleOverlay` — it isn't
   meant to be closed by the Android back button mid-onboarding).
 - `components/Article.svelte` (the historical-place/custom-marker article popup) is also
-  rendered from `App.svelte`, driven by the module-singleton `articlePopupState`
+  rendered from `AppShell.svelte`, driven by the module-singleton `articlePopupState`
   (`lib/state/article.svelte.js`), opened from either `Handbook` or the map popup — one
   popup instance, whichever screen triggered it. A burial (`category: 'burials'`, `onMap: false`
   in `articlesMeta`) has no "show on map" button; it shows its coordinates (`lat, lon`, every digit of the data) instead, a tap copies

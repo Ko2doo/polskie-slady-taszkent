@@ -123,7 +123,7 @@ end of this file. `🚫` marks what the agent never runs or edits without an exp
 - `svelte.config.js` — `vitePreprocess()` only.
 - `jsconfig.json` — editor/type hints: `@/*` path alias, `checkJs: false` (JSDoc types are
   documentation, not enforced).
-- `tailwind.config.js` — Tailwind 4 JS config, loaded from `src/App.css` via `@config`;
+- `tailwind.config.js` — Tailwind 4 JS config, loaded from `src/app/App.css` via `@config`;
   remaps `black`/`white`. See `.claude/rules/styling.md`.
 - `eslint.config.js` — ESLint flat config (`npm run lint`, `npm run lint:fix`); what each rule
   enforces is in `harness/code-style.md` → "Linting and formatting".

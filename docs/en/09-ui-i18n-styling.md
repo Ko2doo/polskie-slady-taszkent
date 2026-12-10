@@ -5,7 +5,7 @@
 1. **Konsta UI** (`konsta/svelte`) — the default for everything it has: `Page`, `Navbar`,
    `Block`, `List`/`ListItem`, `Button`, `Dialog`, `Popup`, `Sheet`, `Actions`, `Panel`, `Toast`,
    `Radio`/`Toggle`, `Tabbar`. Both platforms use the **iOS** theme
-   (`<App safeAreas theme="ios">` in `App.svelte`).
+   (`<App safeAreas theme="ios">` in `AppShell.svelte`).
 2. **Tailwind 4** — when Konsta has no such component or a non-standard look is needed. Also for
    spacing and layout around Konsta components and for adjusting them through `class`.
 3. **A `<style>` block in the component** — only for what utilities express badly: complex
@@ -26,7 +26,7 @@ Use its props, `class` and `colors` first.
 
 ## Theme and tokens
 
-- Brand colors — the `@theme` block in `src/App.css`: `--color-brand-primary`,
+- Brand colors — the `@theme` block in `src/app/App.css`: `--color-brand-primary`,
   `--color-brand-primary-dark`, `--color-brand-blue`, `--color-brand-green`. They become the
   utilities `bg-brand-primary`, `text-brand-blue`. **New tokens go here.**
 - `tailwind.config.js` remaps `black`/`white` to `stone-800`/`stone-100` app-wide. The values
@@ -36,7 +36,7 @@ Use its props, `class` and `colors` first.
   `--k-color-text: --theme(--color-black)`. There is no `--color-black` variable.
 - Tailwind 4 emits colors in `oklch` with no hex fallback. Minimum versions: Android System
   WebView / Chrome 111+, iOS Safari 16.4+.
-- Third-party CSS (`maplibre-gl`, `swiper`) is imported once, in `src/App.css`. Styles for what
+- Third-party CSS (`maplibre-gl`, `swiper`) is imported once, in `src/app/App.css`. Styles for what
   MapLibre draws on the map (popups, markers, attribution) are in
   `src/assets/styles/maplibre.css`. Typography — `src/assets/styles/typography.css`.
 

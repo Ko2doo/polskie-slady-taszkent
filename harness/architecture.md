@@ -46,7 +46,7 @@ store tooling — is mapped in `.claude/rules/repository-layout.md`.
 
 ## The app shell
 
-`src/main.js` boots the app: imports `App.css` (the one place third-party library CSS —
+`src/main.js` boots the app: imports `app/App.css` (the one place third-party library CSS —
 `maplibre-gl`, `swiper` — is imported globally, see `harness/performance.md`), initializes
 the theme manager (`lib/theme/themeManager.js`) *before* mounting so the first paint is
 already in the right theme, resolves the app name/version (from the native `App.getInfo()` on a device, from the
@@ -54,11 +54,12 @@ already in the right theme, resolves the app name/version (from the native `App.
 hides the native splash. Each step falls back instead of stopping (default theme, build
 name/version) and the splash is hidden in `finally`: `launchAutoHide` is off, so nothing else
 would ever hide it.
-`App.svelte` shows `AppSplash.svelte` until its own `onMount` init finishes
-(`APP_READY`), and owns the Konsta `App`/`Page`/`Navbar`/`Panel` shell, the router outlet, the bottom tab bar,
-the onboarding wizard, the article popup, and app-wide init (`initFirstLaunch`,
-`initBackButtonHandler`, `initCustomPointsPersistence`). Routing is
-`@mateothegreat/svelte5-router`, configured in `src/Routes.js` (one `{ path, component }`
+`App.svelte` owns app-wide init (`initFirstLaunch`, `initBackButtonHandler`,
+`initCustomPointsPersistence`) and `i18n` (the top level: it goes down to every child as a prop),
+and shows `AppSplash.svelte` until that init finishes (`APP_READY`), then `AppShell.svelte`. The
+shell renders the ready app: the Konsta `App`/`Page`/`Navbar`/`Panel`, the router outlet, the
+bottom tab bar, the onboarding wizard, the article popup and the toasts. Routing is
+`@mateothegreat/svelte5-router`, configured in `src/app/Routes.js` (one `{ path, component }`
 entry per screen — see `.claude/rules/screens.md` for what each screen actually does).
 `src/utils/routerUtils.js` maps a raw route path to a short "page key" string
 (`resolvePageKeyFromRouteResult`), used for localization and navbar logic.
@@ -75,11 +76,7 @@ same change (the `Stop` hook reminds about new modules). A `{a,b}` group stands 
 ```
 src/
 ├── main.js                     # boot: theme manager, app name/version, mount App
-├── App.svelte                  # shell: Konsta App/Page/Navbar/Panel, router outlet, tabbar,
-│                               #   onboarding, article popup, app-wide init
-├── AppSplash.svelte            # splash until App's init finishes
-├── Routes.js                   # route table: one { path, component } per screen
-├── App.css                     # global CSS: Tailwind, Konsta theme, 3rd-party CSS, tokens
+├── app/                        # the app shell: App, AppShell, splash, route table, global CSS
 ├── assets/                     # imported from code, processed by Vite (hashed)
 │   ├── icons/
 │   └── styles/
@@ -124,6 +121,9 @@ src/
 
 ### Rules per directory
 
+- `app/` — what `main.js` mounts, described in "The app shell" above, plus `Routes.js` and
+  `App.css` (the one global stylesheet). `main.js` stays alone at the root of `src/`; a screen's
+  own code goes in `views/`, not here.
 - `capacitor/` — thin wrappers, exactly one Capacitor plugin per file (`backButton.js` sits
   at its root, the rest in `services/`/`utils/`). **A new native capability gets a new file
   here**, not raw plugin calls scattered through components — this is where platform quirks
@@ -185,7 +185,7 @@ src/
   repeats per time window (the error toast's limit), `downloadTextFile.js` saves a file through
   the browser (web/dev build only — a device uses the share sheet)
   (`.claude/rules/map-data-pipeline.md`).
-- `views/` — one folder per screen, wired in `Routes.js`. `views/Map/` is the one screen big
+- `views/` — one folder per screen, wired in `app/Routes.js`. `views/Map/` is the one screen big
   enough to be split into supporting modules, grouped by concern into `Session/`, `Points/`
   and `Navigation/` — see `.claude/rules/screens.md`. A screen folder that grows past one
   concern gets subdirectories ("When a folder grows" below).

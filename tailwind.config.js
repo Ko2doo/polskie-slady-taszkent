@@ -1,7 +1,7 @@
 import colors from 'tailwindcss/colors';
 
 /**
- * Tailwind 4 JS config, loaded from `src/App.css` via `@config`.
+ * Tailwind 4 JS config, loaded from `src/app/App.css` via `@config`.
  *
  * `black`/`white` are remapped to soft stone shades for the whole app: every
  * `bg-black`, `text-white/15`, etc. and Konsta's `--k-color-*` (see App.css) use them.
