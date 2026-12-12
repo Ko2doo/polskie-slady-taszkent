@@ -45,7 +45,7 @@ export default {
       id: 'appSources',
       title: 'Sources',
       description:
-        'The descriptions of the burial sites in Yangiyul and Olmazor are based on the “Cmentarze w Uzbekistanie” (Cemeteries in Uzbekistan) reference at cmentarzewuzbekistanie.org.pl, a project involving the Museum of the Second World War in Gdańsk, the Museum of Siberian Memory in Białystok and the Embassy of the Republic of Poland in Tashkent.',
+        'The descriptions of the Polish burial sites in Uzbekistan are based on the “Cmentarze w Uzbekistanie” (Cemeteries in Uzbekistan) reference at cmentarzewuzbekistanie.org.pl, a project involving the Museum of the Second World War in Gdańsk, the Museum of Siberian Memory in Białystok and the Embassy of the Republic of Poland in Tashkent.',
     },
     {
       id: 'appTesters',

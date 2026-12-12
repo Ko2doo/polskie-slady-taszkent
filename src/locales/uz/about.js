@@ -45,7 +45,7 @@ export default {
       id: 'appSources',
       title: 'Manbalar',
       description:
-        'Yangiyo‘l va Olmazordagi dafn joylari tavsifi «Cmentarze w Uzbekistanie» (O‘zbekistondagi qabristonlar) ma‘lumotnomasi (cmentarzewuzbekistanie.org.pl) asosida tayyorlangan; loyiha Gdanskdagi Ikkinchi jahon urushi muzeyi, Bialistokdagi Sibir xotirasi muzeyi va Polsha Respublikasining Toshkentdagi elchixonasi ishtirokida amalga oshiriladi.',
+        'O‘zbekistondagi polyaklarning dafn joylari tavsifi «Cmentarze w Uzbekistanie» (O‘zbekistondagi qabristonlar) ma‘lumotnomasi (cmentarzewuzbekistanie.org.pl) asosida tayyorlangan; loyiha Gdanskdagi Ikkinchi jahon urushi muzeyi, Bialistokdagi Sibir xotirasi muzeyi va Polsha Respublikasining Toshkentdagi elchixonasi ishtirokida amalga oshiriladi.',
     },
     {
       id: 'appTesters',
