@@ -37,7 +37,7 @@ export default {
       id: 'appSources',
       title: 'Źródła',
       description:
-        'Opisy miejsc pochówku w Jangijulu i Olmazorze powstały na podstawie serwisu „Cmentarze w Uzbekistanie” (cmentarzewuzbekistanie.org.pl), realizowanego z udziałem Muzeum II Wojny Światowej w Gdańsku, Muzeum Pamięci Sybiru w Białymstoku i Ambasady RP w Taszkencie.',
+        'Opisy polskich miejsc pochówku w Uzbekistanie powstały na podstawie serwisu „Cmentarze w Uzbekistanie” (cmentarzewuzbekistanie.org.pl), realizowanego z udziałem Muzeum II Wojny Światowej w Gdańsku, Muzeum Pamięci Sybiru w Białymstoku i Ambasady RP w Taszkencie.',
     },
     {
       id: 'appTesters',

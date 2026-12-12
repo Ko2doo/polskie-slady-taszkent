@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.0-rc.4 — 2026-12-12
+
+### 🆕 Updates
+- Update About sources and README for the burials, move the photo viewer close button
+
 ## v1.3.0-rc.3 — 2026-12-10
 
 ### 🆕 Updates

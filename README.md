@@ -42,7 +42,20 @@ The app is now released and available on both platforms:
 - 🌍 Multilingual interface
 - 📱 Works offline without internet connection
 
-## What's new in v1.2.0
+## What's new in v1.3.0
+
+**Polish burials of Uzbekistan** (since v1.3.0-rc.2)
+
+- The handbook has a new category, "Burials": 17 Polish burial sites across Uzbekistan
+  (Tashkent, Kashkadarya, Navoi and Fergana regions). They are not on the map; an article
+  shows the coordinates, and a tap copies them to the clipboard.
+
+**Under the hood**
+
+- Migrated to Capacitor 9 (Android and iOS); Android release builds are now shrunk with R8.
+- The map style is rebuilt when the app language changes.
+
+## What was new in v1.2.0
 
 **Custom markers** (since v1.2.0-rc.1)
 
